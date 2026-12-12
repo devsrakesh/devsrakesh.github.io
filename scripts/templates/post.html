@@ -18,8 +18,10 @@
 <meta name="author" content="Rakesh Rajput" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <link rel="canonical" href="https://devsrakesh.github.io/blog/posts/{{SLUG}}.html" />
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Rakesh Rajput — Writing" />
 
 <!-- Open Graph -->
+<meta property="og:locale" content="en_IN" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://devsrakesh.github.io/blog/posts/{{SLUG}}.html" />
 <meta property="og:title" content="{{TITLE}}" />
@@ -41,25 +43,32 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": {{TITLE_JSON}},
-  "description": {{EXCERPT_JSON}},
-  "datePublished": "{{DATE}}",
-  "dateModified": "{{MODIFIED}}",
-  "image": "https://devsrakesh.github.io/og-image.png",
-  "url": "https://devsrakesh.github.io/blog/posts/{{SLUG}}.html",
-  "mainEntityOfPage": "https://devsrakesh.github.io/blog/posts/{{SLUG}}.html",
-  "author": {
-    "@type": "Person",
-    "name": "Rakesh Rajput",
-    "url": "https://devsrakesh.github.io/"
-  },
-  "publisher": {
-    "@type": "Person",
-    "name": "Rakesh Rajput",
-    "url": "https://devsrakesh.github.io/"
-  },
-  "keywords": {{TAGS_JSON}}
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://devsrakesh.github.io/blog/posts/{{SLUG}}.html#post",
+      "headline": {{TITLE_JSON}},
+      "description": {{EXCERPT_JSON}},
+      "datePublished": "{{DATE}}",
+      "dateModified": "{{MODIFIED}}",
+      "image": "https://devsrakesh.github.io/og-image.png",
+      "url": "https://devsrakesh.github.io/blog/posts/{{SLUG}}.html",
+      "mainEntityOfPage": "https://devsrakesh.github.io/blog/posts/{{SLUG}}.html",
+      "inLanguage": "en",
+      "isPartOf": { "@id": "https://devsrakesh.github.io/blog/#blog" },
+      "author": { "@id": "https://devsrakesh.github.io/#person" },
+      "publisher": { "@id": "https://devsrakesh.github.io/#person" },
+      "keywords": {{TAGS_JSON}}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Rakesh Rajput", "item": "https://devsrakesh.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Writing", "item": "https://devsrakesh.github.io/blog/" },
+        { "@type": "ListItem", "position": 3, "name": {{TITLE_JSON}}, "item": "https://devsrakesh.github.io/blog/posts/{{SLUG}}.html" }
+      ]
+    }
+  ]
 }
 </script>
 

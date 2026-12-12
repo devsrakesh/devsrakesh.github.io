@@ -1,4 +1,4 @@
-import { renderTemplate, readCollection, readDocument } from './content.mjs';
+import { renderTemplate, readCollection, readDocument, jsonForHtml, SITE_URL } from './content.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -92,6 +92,36 @@ async function main() {
     `).join('\n');
 
     // Write Course Syllabus Index File
+    const courseUrl = `${SITE_URL}/courses/${course.id}/`;
+    const courseSchema = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Course',
+          '@id': `${courseUrl}#course`,
+          name: course.title,
+          description: course.description,
+          url: courseUrl,
+          inLanguage: 'en',
+          educationalLevel: course.level,
+          provider: { '@id': `${SITE_URL}/#person` },
+          hasPart: course.chapters.map((ch, index) => ({
+            '@type': 'LearningResource',
+            position: index + 1,
+            name: ch.title,
+            url: `${courseUrl}chapters/${ch.slug}.html`,
+          })),
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Rakesh Rajput', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: 'Courses', item: `${SITE_URL}/courses/` },
+            { '@type': 'ListItem', position: 3, name: course.title, item: courseUrl },
+          ],
+        },
+      ],
+    };
     const courseIndexOut = renderTemplate(indexTemplate, {
       COURSE_ID: escapeHtml(course.id),
       COURSE_TITLE: escapeHtml(course.title),
@@ -102,6 +132,7 @@ async function main() {
       COURSE_DURATION: escapeHtml(course.duration),
       COURSE_TAGS: tagsHtml,
       CHAPTERS_LIST: syllabusListHtml,
+      COURSE_SCHEMA: jsonForHtml(courseSchema),
     });
 
     fs.writeFileSync(path.join(courseDir, 'index.html'), courseIndexOut);
@@ -139,6 +170,33 @@ async function main() {
         </a>
       ` : '';
 
+      const chapterUrl = `${SITE_URL}/courses/${course.id}/chapters/${ch.slug}.html`;
+      const chapterSchema = {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'LearningResource',
+            '@id': `${chapterUrl}#resource`,
+            name: ch.title,
+            description: ch.excerpt,
+            url: chapterUrl,
+            inLanguage: 'en',
+            learningResourceType: 'Study notes',
+            position: idx + 1,
+            isPartOf: { '@id': `${SITE_URL}/courses/${course.id}/#course` },
+            author: { '@id': `${SITE_URL}/#person` },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Rakesh Rajput', item: `${SITE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: 'Courses', item: `${SITE_URL}/courses/` },
+              { '@type': 'ListItem', position: 3, name: course.title, item: `${SITE_URL}/courses/${course.id}/` },
+              { '@type': 'ListItem', position: 4, name: ch.title, item: chapterUrl },
+            ],
+          },
+        ],
+      };
       const chapterOut = renderTemplate(chapterTemplate, {
       COURSE_ID: escapeHtml(course.id),
       COURSE_TITLE: escapeHtml(course.title),
@@ -149,6 +207,7 @@ async function main() {
       CHAPTER_CONTENT: ch.content,
       PREV_CHAPTER_LINK: prevLinkHtml,
       NEXT_CHAPTER_LINK: nextLinkHtml,
+      CHAPTER_SCHEMA: jsonForHtml(chapterSchema),
     });
 
       fs.writeFileSync(path.join(chaptersDir, `${ch.slug}.html`), chapterOut);
@@ -157,7 +216,21 @@ async function main() {
   }
 
   // Write catalog index file
-  const catalogOut = catalogTemplate.replace(/\{\{COURSES_LIST\}\}/g, coursesListHtml.join('\n'));
+  const catalogSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Courses — Rakesh Rajput',
+    itemListElement: courses.map((course, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: course.title,
+      url: `${SITE_URL}/courses/${course.id}/`,
+    })),
+  };
+  const catalogOut = renderTemplate(catalogTemplate, {
+    COURSES_LIST: coursesListHtml.join('\n'),
+    CATALOG_SCHEMA: jsonForHtml(catalogSchema),
+  });
   fs.writeFileSync(path.join(COURSES_OUT_DIR, 'index.html'), catalogOut);
   console.log(`✓ Built courses list catalog: courses/index.html`);
 }

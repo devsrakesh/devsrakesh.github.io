@@ -14,7 +14,18 @@ function collect(directory) {
 collect(ROOT);
 const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
+const stamps = [...sitemap.matchAll(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g)];
 assert.equal(new Set(urls).size, pages.length, 'Sitemap must contain each public page exactly once');
+assert.equal(stamps.length, pages.length, 'Sitemap must date every public page');
+const robots = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8');
+assert(robots.includes('Sitemap: https://devsrakesh.github.io/sitemap.xml'), 'robots.txt must point at the sitemap');
+for (const agent of ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended']) {
+  assert(robots.includes(`User-agent: ${agent}`), `robots.txt must allow ${agent}`);
+}
+const llms = fs.readFileSync(path.join(ROOT, 'llms.txt'), 'utf8');
+assert(llms.includes('# Rakesh Rajput') && llms.includes('/blog/posts/') && llms.includes('/courses/'), 'llms.txt must index the profile, writing, and courses');
+const feed = fs.readFileSync(path.join(ROOT, 'feed.xml'), 'utf8');
+assert(feed.includes('<item>') && feed.includes('/blog/posts/'), 'feed.xml must list writing');
 for (const file of pages) {
   const html = fs.readFileSync(file, 'utf8');
   assert(!/\{\{[A-Z_]+\}\}/.test(html), `${file}: unresolved template`);

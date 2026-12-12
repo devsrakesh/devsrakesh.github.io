@@ -1,6 +1,6 @@
 // Build blog HTML from version-controlled Markdown: npm run build:blog
 
-import { renderTemplate, readCollection, validateDate, jsonForHtml } from './content.mjs';
+import { renderTemplate, readCollection, validateDate, jsonForHtml, SITE_URL } from './content.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -109,9 +109,34 @@ async function main() {
         </div>
       </article>`).join('\n');
 
+  const blogSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Blog',
+        '@id': `${SITE_URL}/blog/#blog`,
+        url: `${SITE_URL}/blog/`,
+        name: 'Rakesh Rajput — Writing',
+        description: 'Notes, case studies, and technical writing on AWS, DevOps, Kubernetes, NestJS, and full-stack engineering.',
+        inLanguage: 'en',
+        author: { '@id': `${SITE_URL}/#person` },
+        blogPost: posts.map(p => ({ '@id': `${SITE_URL}/blog/posts/${p.slug}.html#post` })),
+      },
+      {
+        '@type': 'ItemList',
+        itemListElement: posts.map((p, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          url: `${SITE_URL}/blog/posts/${p.slug}.html`,
+          name: p.title,
+        })),
+      },
+    ],
+  };
   const indexOut = renderTemplate(indexTemplate, {
       CATEGORIES: filterHtml,
       POSTS: listHtml,
+      BLOG_SCHEMA: jsonForHtml(blogSchema),
     });
   fs.writeFileSync(path.join(BLOG_DIR, 'index.html'), indexOut);
 

@@ -1,0 +1,71 @@
+# Rakesh Rajput
+
+> I help international teams build full-stack web applications, deploy them on AWS, and keep them observable in production—from the first API to the next release. Hire Rakesh Rajput for full-stack web development, AWS deployments, CI/CD, Kubernetes, and production monitoring. Remote projects for international teams. Based in Bilaspur, India. Senior DevOps Engineer. Public site: https://devsrakesh.github.io/
+
+This file is a map of the public site for assistants and crawlers. The HTML pages are the source of truth.
+
+## Profile
+
+- [Portfolio](https://devsrakesh.github.io/): Hire Rakesh Rajput for full-stack web development, AWS deployments, CI/CD, Kubernetes, and production monitoring. Remote projects for international teams.
+- [LinkedIn](https://www.linkedin.com/in/rakeshrajput9)
+- [GitHub](https://github.com/devsrakesh)
+- Email: trsrajput1@gmail.com
+- WhatsApp: +91 99933 13608
+
+## Writing
+
+- [HappyFirst: what the metrics let me cut on AWS](https://devsrakesh.github.io/blog/posts/happyfirst-aws-without-overpaying.html): Realtime video, a self-hosted log stack, and autoscaling in Mumbai, sized from measurements. The EFS log store was about $5 a day before I changed how it was billed.
+- [Trishul: the design, the delivery, and the monitoring](https://devsrakesh.github.io/blog/posts/trishul-white-label-platform.html): How a white-label platform for many builders runs on shared AWS services, ships through per-app pipelines, and is watched with Prometheus and Grafana.
+- [Git & GitHub Best Practices](https://devsrakesh.github.io/blog/posts/git-github-best-practices.html): Repository setup, branching, code review, protected branches, and reproducible releases for engineering teams.
+
+## Courses
+
+- [DevOps Learning Notes](https://devsrakesh.github.io/courses/devops/): A study outline from the shell and Git to AWS, Kubernetes, delivery, and monitoring.
+  - [Linux and the shell](https://devsrakesh.github.io/courses/devops/chapters/1-linux-and-the-shell.html): Processes, files, permissions, systemd, and a shell you can use without guessing.
+  - [Git and a shared workflow](https://devsrakesh.github.io/courses/devops/chapters/2-git-and-a-shared-workflow.html): History you can trust, short-lived branches, and a main branch that stays releasable.
+  - [Networking, DNS, and TLS](https://devsrakesh.github.io/courses/devops/chapters/3-networking-dns-and-tls.html): How a request finds a host, which ports are open, and how HTTPS certificates get there.
+  - [Containers with Docker](https://devsrakesh.github.io/courses/devops/chapters/4-containers-with-docker.html): Images, layers, a small runtime, and a compose file you can hand to someone else.
+  - [Continuous delivery](https://devsrakesh.github.io/courses/devops/chapters/5-continuous-delivery.html): A pipeline that builds, tests, publishes an immutable image, and can roll back.
+  - [AWS foundations](https://devsrakesh.github.io/courses/devops/chapters/6-aws-foundations.html): Accounts, IAM, a private network, compute, storage, and a load balancer in one region.
+  - [Infrastructure as code with Terraform](https://devsrakesh.github.io/courses/devops/chapters/7-terraform.html): Stacks, remote state, a plan you can review, and a change you can apply twice.
+  - [Kubernetes, Helm, and GitOps](https://devsrakesh.github.io/courses/devops/chapters/8-kubernetes-helm-and-gitops.html): Pods, services, ingress, a chart, and a deploy that Git applies for you.
+  - [ECS and Fargate](https://devsrakesh.github.io/courses/devops/chapters/9-ecs-and-fargate.html): A task definition, a service, a load balancer, and a rolling deploy that can stop itself.
+  - [Observability](https://devsrakesh.github.io/courses/devops/chapters/10-observability.html): Metrics, logs, traces, probes, and an alert that a person can act on.
+  - [Security and reliability](https://devsrakesh.github.io/courses/devops/chapters/11-security-and-reliability.html): Least privilege, secrets, backups, and a failure you have already rehearsed.
+  - [Run a small platform](https://devsrakesh.github.io/courses/devops/chapters/12-run-a-small-platform.html): Put the earlier chapters on one system: many apps, one gateway, a pipeline, and a dashboard.
+- [NestJS Learning Notes](https://devsrakesh.github.io/courses/nestjs/): The current NestJS path, from the CLI and modules through data, auth, and production.
+  - [First steps and the CLI](https://devsrakesh.github.io/courses/nestjs/chapters/1-first-steps-and-the-cli.html): Create a Nest app, learn the generated files, and choose the HTTP adapter.
+  - [Controllers](https://devsrakesh.github.io/courses/nestjs/chapters/2-controllers.html): Routes, request data, status codes, and the order a request walks through Nest.
+  - [Providers and modules](https://devsrakesh.github.io/courses/nestjs/chapters/3-providers-and-modules.html): Services, constructor injection, and how a module shares its providers.
+  - [The request pipeline](https://devsrakesh.github.io/courses/nestjs/chapters/4-the-request-pipeline.html): Middleware, pipes, guards, interceptors, filters, and your own parameter decorators.
+  - [Dependency injection](https://devsrakesh.github.io/courses/nestjs/chapters/5-dependency-injection.html): Custom providers, dynamic modules, scopes, and hooks that run as the app starts and stops.
+  - [Testing](https://devsrakesh.github.io/courses/nestjs/chapters/6-testing.html): A unit test that swaps a provider, and an end-to-end test that boots the app.
+  - [Configuration, validation, and logging](https://devsrakesh.github.io/courses/nestjs/chapters/7-configuration-validation-and-logging.html): Environment variables, request validation, response shaping, and the built-in logger.
+  - [Databases and caching](https://devsrakesh.github.io/courses/nestjs/chapters/8-databases-and-caching.html): Pick one database integration, persist the todos, and cache a read.
+  - [Authentication and authorization](https://devsrakesh.github.io/courses/nestjs/chapters/9-authentication-and-authorization.html): Who the caller is, and which actions that caller is allowed to take.
+  - [HTTP, security, and adapters](https://devsrakesh.github.io/courses/nestjs/chapters/10-http-security-and-adapters.html): Headers, CORS, rate limits, versioning, files, streaming, and which HTTP server you run on.
+  - [OpenAPI](https://devsrakesh.github.io/courses/nestjs/chapters/11-openapi.html): A generated description of the API, and a UI you can try the routes in.
+  - [Events, queues, mail, and storage](https://devsrakesh.github.io/courses/nestjs/chapters/12-events-queues-mail-and-storage.html): Work that should not run inside the request that triggered it.
+  - [Reliability](https://devsrakesh.github.io/courses/nestjs/chapters/13-reliability.html): Retries, idempotency, an outbox, locks, workflows, and a health check.
+  - [GraphQL and WebSockets](https://devsrakesh.github.io/courses/nestjs/chapters/14-graphql-and-websockets.html): A second way to expose the same providers: queries and mutations, or a gateway.
+  - [Microservices, AI, and MCP](https://devsrakesh.github.io/courses/nestjs/chapters/15-microservices-ai-and-mcp.html): Messages between services, model calls with tools, and an MCP server made of providers.
+  - [Observability, deployment, and upgrades](https://devsrakesh.github.io/courses/nestjs/chapters/16-observability-deployment-and-upgrades.html): See the running API, ship it, and move an older app onto the current major version.
+- [Next.js Learning Notes](https://devsrakesh.github.io/courses/nextjs/): The current App Router path, following the official Next.js guides from install to production.
+  - [Installation and project structure](https://devsrakesh.github.io/courses/nextjs/chapters/1-installation-and-structure.html): Create an App Router app and learn which files Next.js treats as routes.
+  - [Layouts and pages](https://devsrakesh.github.io/courses/nextjs/chapters/2-layouts-and-pages.html): File-based routes, nested layouts, dynamic segments, and groups that do not change the URL.
+  - [Linking and navigating](https://devsrakesh.github.io/courses/nextjs/chapters/3-linking-and-navigating.html): Client navigation, prefetch, and what Next.js prerenders before the click.
+  - [Server and Client Components](https://devsrakesh.github.io/courses/nextjs/chapters/4-server-and-client-components.html): Where a component runs, the use client boundary, and how to keep the client leaf small.
+  - [CSS, fonts, and images](https://devsrakesh.github.io/courses/nextjs/chapters/5-css-fonts-and-images.html): Tailwind, CSS Modules, next/font, next/image, and scripts that should not block the page.
+  - [Fetching data and streaming](https://devsrakesh.github.io/courses/nextjs/chapters/6-fetching-data.html): Server fetches, Suspense, and a shell that paints before the slow data arrives.
+  - [Caching and revalidating](https://devsrakesh.github.io/courses/nextjs/chapters/7-caching-and-revalidating.html): Cache Components, use cache, cacheLife, and how a mutation refreshes a page.
+  - [Mutating data](https://devsrakesh.github.io/courses/nextjs/chapters/8-mutating-data.html): Server Functions, forms, pending state, and a redirect that happens after the write.
+  - [Errors, not-found, and loading](https://devsrakesh.github.io/courses/nextjs/chapters/9-errors-and-loading.html): Expected errors, uncaught exceptions, and the UI for a route that does not exist.
+  - [Route Handlers and Proxy](https://devsrakesh.github.io/courses/nextjs/chapters/10-route-handlers-and-proxy.html): HTTP endpoints in the app directory, and the file that runs before the request finishes.
+  - [Metadata, sitemaps, and OG images](https://devsrakesh.github.io/courses/nextjs/chapters/11-metadata-and-seo.html): Titles, Open Graph, JSON-LD, and a sitemap generated from your routes.
+  - [Authentication and data security](https://devsrakesh.github.io/courses/nextjs/chapters/12-authentication-and-security.html): Sessions, protected UI, and the rule that a secret never reaches a Client Component.
+  - [Testing](https://devsrakesh.github.io/courses/nextjs/chapters/13-testing.html): Unit tests with Vitest or Jest, and one end-to-end path with Playwright.
+  - [Production, self-hosting, and upgrades](https://devsrakesh.github.io/courses/nextjs/chapters/14-production-and-upgrades.html): Read the build, deploy or self-host, and move an older app onto the current model.
+
+Sitemap: https://devsrakesh.github.io/sitemap.xml
+Feed: https://devsrakesh.github.io/feed.xml
+

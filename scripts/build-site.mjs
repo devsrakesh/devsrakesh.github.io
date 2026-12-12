@@ -9,7 +9,7 @@ const output = path.join(ROOT, 'dist');
 fs.rmSync(output, { recursive: true, force: true });
 fs.mkdirSync(output);
 // Explicit public allowlist keeps source, API code, dependencies, and secrets out of static hosting.
-for (const file of ['assets', 'index.html', 'blog', 'courses', 'og-image.png', 'og-image.svg', 'robots.txt', 'sitemap.xml']) {
+for (const file of ['assets', 'index.html', 'blog', 'courses', 'og-image.png', 'og-image.svg', 'robots.txt', 'sitemap.xml', 'llms.txt', 'feed.xml']) {
   fs.cpSync(path.join(ROOT, file), path.join(output, file), { recursive: true });
 }
 fs.writeFileSync(path.join(output, '.nojekyll'), '');

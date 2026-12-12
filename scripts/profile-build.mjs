@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
-import { ROOT, readDocument, readCollection, escapeHtml as e, jsonForHtml, renderTemplate } from './content.mjs';
+import { ROOT, SITE_URL, readDocument, readCollection, escapeHtml as e, jsonForHtml, renderTemplate } from './content.mjs';
 import { experienceYears } from '../assets/experience.mjs';
 const profile = readDocument(path.join(ROOT, 'content/profile.md'), ['name', 'role', 'company', 'headline', 'summary', 'description']);
 const years = experienceYears(profile.careerStartYear);
@@ -29,7 +29,45 @@ const workedWith = profile.workedWith.map(company => `<li class="company-card"><
 const companyStylesVersion = createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'assets/companies.css'))).digest('hex').slice(0,12);
 const posts = readCollection(path.join(ROOT,'content/blog'),['title','date','excerpt','category']).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3);
 const writing = posts.map(post=>`<a class="writing-row" href="/blog/posts/${post.slug}.html"><div><span class="eyebrow">${e(post.category)} / ${e(post.date)}</span><h3>${e(post.title)}</h3><p>${e(post.excerpt)}</p></div><span class="round-arrow" aria-hidden="true">↗</span></a>`).join('\n');
-const schema = {'@context':'https://schema.org','@type':'Person',name:profile.name,url:'https://devsrakesh.github.io/',image:`https://devsrakesh.github.io${profile.portrait}`,jobTitle:profile.role,description:profile.description,sameAs:[profile.linkedin,'https://github.com/devsrakesh'],knowsAbout:['Kubernetes','Helm','Argo CD','AWS','ECS','ELK','Cloudflare','GitHub Actions','MERN','React','Next.js','NestJS','TypeScript','MongoDB','PostgreSQL','Prometheus','Grafana','CloudWatch']};
+const personId = `${SITE_URL}/#person`;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: profile.name,
+      url: `${SITE_URL}/`,
+      image: `${SITE_URL}${profile.portrait}`,
+      jobTitle: profile.role,
+      description: profile.description,
+      email: 'trsrajput1@gmail.com',
+      telephone: '+91-99933-13608',
+      homeLocation: { '@type': 'Place', name: 'Bilaspur, India', address: { '@type': 'PostalAddress', addressLocality: 'Bilaspur', addressCountry: 'IN' } },
+      worksFor: { '@type': 'Organization', name: profile.company },
+      sameAs: [profile.linkedin, 'https://github.com/devsrakesh'],
+      knowsAbout: ['Kubernetes', 'Helm', 'Argo CD', 'AWS', 'ECS', 'Fargate', 'Terraform', 'Docker', 'ELK', 'Cloudflare', 'GitHub Actions', 'MERN', 'React', 'Next.js', 'NestJS', 'TypeScript', 'MongoDB', 'PostgreSQL', 'Prometheus', 'Grafana', 'CloudWatch'],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: `${profile.name} — Portfolio`,
+      description: profile.description,
+      inLanguage: 'en',
+      publisher: { '@id': personId },
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${SITE_URL}/#profile`,
+      url: `${SITE_URL}/`,
+      name: `${profile.name} — ${profile.role}`,
+      description: profile.description,
+      inLanguage: 'en',
+      mainEntity: { '@id': personId },
+    },
+  ],
+};
 const processStylesVersion = createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'assets/process.css'))).digest('hex').slice(0,12);
 const contactVersion = createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'assets/contact.css'))).update(fs.readFileSync(path.join(ROOT, 'assets/contact.mjs'))).digest('hex').slice(0,12);
 const template = fs.readFileSync(path.join(ROOT, 'scripts/templates/home.html'), 'utf8');
