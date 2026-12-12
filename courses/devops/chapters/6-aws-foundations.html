@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZEG7EVY91Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZEG7EVY91Z');
+</script>
+
+<title>AWS foundations — DevOps Learning Notes — Rakesh Rajput</title>
+<meta name="description" content="Accounts, IAM, a private network, compute, storage, and a load balancer in one region." />
+<meta name="author" content="Rakesh Rajput" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<link rel="canonical" href="https://devsrakesh.github.io/courses/devops/chapters/6-aws-foundations.html" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://devsrakesh.github.io/courses/devops/chapters/6-aws-foundations.html" />
+<meta property="og:title" content="AWS foundations — DevOps Learning Notes" />
+<meta property="og:description" content="Accounts, IAM, a private network, compute, storage, and a load balancer in one region." />
+<meta property="og:image" content="https://devsrakesh.github.io/og-image.png" />
+<meta property="og:site_name" content="Rakesh Rajput — Portfolio" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="AWS foundations — DevOps Learning Notes" />
+<meta name="twitter:description" content="Accounts, IAM, a private network, compute, storage, and a load balancer in one region." />
+<meta name="twitter:image" content="https://devsrakesh.github.io/og-image.png" />
+
+<!-- Favicon -->
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/courses/style.css" />
+<link rel="stylesheet" href="/assets/site.css" />
+<link rel="stylesheet" href="/assets/editorial.css" />
+<script type="module" src="/assets/site.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#page-content">Skip to content</a>
+
+<header class="site-header">
+  <nav class="container navigation" aria-label="Main navigation">
+    <a class="wordmark" href="/" aria-label="Rakesh Rajput home"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a>
+    <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button>
+    <div class="navigation-links" id="site-navigation">
+      <a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Work</a><a href="/#experience">Worked with</a><a href="/blog/">Writing</a><a href="/courses/">Learning</a>
+    </div>
+    <a class="button button-small" href="/#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<article class="chapter-page" id="page-content">
+  <div class="container chapter-container">
+    <a href="/courses/devops/" class="chapter-back">&larr; Course syllabus</a>
+
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="chapter-number">Chapter 6</span>
+      </div>
+      <h1 class="chapter-title">AWS foundations</h1>
+      <p class="chapter-excerpt">Accounts, IAM, a private network, compute, storage, and a load balancer in one region.</p>
+    </header>
+
+    <div class="chapter-body">
+<p>Use one region and learn it properly. This outline uses the India region as the default, because that is where the practice deploys should live unless you have a reason to choose another.</p>
+<h2>What to study</h2>
+<ul>
+<li>An account, a region, an availability zone, and why one zone is not high availability</li>
+<li>IAM users, roles, and policies. Prefer roles for workloads. Do not put access keys in a container</li>
+<li>A VPC: public and private subnets, route tables, an internet gateway, and NAT only if something private must call out</li>
+<li>Security groups as the firewall for each workload</li>
+<li>EC2 as a virtual machine you already know how to operate from chapter 1</li>
+<li>S3 for objects. Keep media private and put CloudFront in front when the world must read it</li>
+<li>A load balancer, target health, and a TLS certificate on the listener</li>
+<li>CloudWatch for the basic metrics AWS already emits</li>
+</ul>
+<h2>Lab</h2>
+<p>Draw the network before you create it. Then build a VPC, place a private workload behind a load balancer, and confirm the instance has no public address. Store a file in a private bucket and read it with a role, not a key.</p>
+<h2>Before you move on</h2>
+<p>You can explain which subnet a task lives in, which security group allows the load balancer to reach it, and how it gets credentials.</p>
+
+    </div>
+
+    <footer class="chapter-nav-footer">
+      <div class="chapter-nav-prev">
+        
+        <a href="/courses/devops/chapters/5-continuous-delivery.html" class="chapter-nav-btn prev-btn">
+          <span class="chapter-nav-label">&larr; Previous</span>
+          <span class="chapter-nav-title">Continuous delivery</span>
+        </a>
+      
+      </div>
+      <div class="chapter-nav-next">
+        
+        <a href="/courses/devops/chapters/7-terraform.html" class="chapter-nav-btn next-btn">
+          <span class="chapter-nav-label">Next &rarr;</span>
+          <span class="chapter-nav-title">Infrastructure as code with Terraform</span>
+        </a>
+      
+      </div>
+    </footer>
+  </div>
+</article>
+
+<footer class="site-footer"><div class="container"><a class="wordmark" href="/"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a><span>© <span data-current-year>2026</span> Rakesh Rajput. Built with intention.</span><a href="/#contact">Let’s talk ↗</a></div></footer>
+
+</body>
+</html>

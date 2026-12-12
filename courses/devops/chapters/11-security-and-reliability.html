@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZEG7EVY91Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZEG7EVY91Z');
+</script>
+
+<title>Security and reliability — DevOps Learning Notes — Rakesh Rajput</title>
+<meta name="description" content="Least privilege, secrets, backups, and a failure you have already rehearsed." />
+<meta name="author" content="Rakesh Rajput" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<link rel="canonical" href="https://devsrakesh.github.io/courses/devops/chapters/11-security-and-reliability.html" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://devsrakesh.github.io/courses/devops/chapters/11-security-and-reliability.html" />
+<meta property="og:title" content="Security and reliability — DevOps Learning Notes" />
+<meta property="og:description" content="Least privilege, secrets, backups, and a failure you have already rehearsed." />
+<meta property="og:image" content="https://devsrakesh.github.io/og-image.png" />
+<meta property="og:site_name" content="Rakesh Rajput — Portfolio" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Security and reliability — DevOps Learning Notes" />
+<meta name="twitter:description" content="Least privilege, secrets, backups, and a failure you have already rehearsed." />
+<meta name="twitter:image" content="https://devsrakesh.github.io/og-image.png" />
+
+<!-- Favicon -->
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/courses/style.css" />
+<link rel="stylesheet" href="/assets/site.css" />
+<link rel="stylesheet" href="/assets/editorial.css" />
+<script type="module" src="/assets/site.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#page-content">Skip to content</a>
+
+<header class="site-header">
+  <nav class="container navigation" aria-label="Main navigation">
+    <a class="wordmark" href="/" aria-label="Rakesh Rajput home"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a>
+    <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button>
+    <div class="navigation-links" id="site-navigation">
+      <a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Work</a><a href="/#experience">Worked with</a><a href="/blog/">Writing</a><a href="/courses/">Learning</a>
+    </div>
+    <a class="button button-small" href="/#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<article class="chapter-page" id="page-content">
+  <div class="container chapter-container">
+    <a href="/courses/devops/" class="chapter-back">&larr; Course syllabus</a>
+
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="chapter-number">Chapter 11</span>
+      </div>
+      <h1 class="chapter-title">Security and reliability</h1>
+      <p class="chapter-excerpt">Least privilege, secrets, backups, and a failure you have already rehearsed.</p>
+    </header>
+
+    <div class="chapter-body">
+<p>Reliability is what remains when a task dies, a zone is unhealthy, or a key leaks. Security is how few people and processes can cause that on purpose.</p>
+<h2>What to study</h2>
+<ul>
+<li>Least privilege in IAM: a task role that can touch one bucket, not the account</li>
+<li>Secrets: a manager or a parameter store, injected at runtime, never baked into an image</li>
+<li>Image scanning, dependency updates, and a base image you can rebuild</li>
+<li>Network paths: private subnets, security groups, and internal routes that the gateway refuses to publish</li>
+<li>Backups and restore drills for the database. A backup you have not restored is a hope</li>
+<li>Multiple tasks and more than one availability zone for anything a user waits on</li>
+<li>Timeouts, retries, and dead-letter queues so a failed job is visible</li>
+<li>A written rollback: the previous image tag, who may press it, and how you know it worked</li>
+</ul>
+<h2>Lab</h2>
+<p>Remove every long-lived key from the sample app and give the task a role. Put the database password in a secret. Kill one task and confirm the load balancer keeps serving. Restore a database backup into a scratch instance and read one row back.</p>
+<h2>Before you move on</h2>
+<p>You can list the credentials the running task has, and you have restored the data once.</p>
+
+    </div>
+
+    <footer class="chapter-nav-footer">
+      <div class="chapter-nav-prev">
+        
+        <a href="/courses/devops/chapters/10-observability.html" class="chapter-nav-btn prev-btn">
+          <span class="chapter-nav-label">&larr; Previous</span>
+          <span class="chapter-nav-title">Observability</span>
+        </a>
+      
+      </div>
+      <div class="chapter-nav-next">
+        
+        <a href="/courses/devops/chapters/12-run-a-small-platform.html" class="chapter-nav-btn next-btn">
+          <span class="chapter-nav-label">Next &rarr;</span>
+          <span class="chapter-nav-title">Run a small platform</span>
+        </a>
+      
+      </div>
+    </footer>
+  </div>
+</article>
+
+<footer class="site-footer"><div class="container"><a class="wordmark" href="/"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a><span>© <span data-current-year>2026</span> Rakesh Rajput. Built with intention.</span><a href="/#contact">Let’s talk ↗</a></div></footer>
+
+</body>
+</html>

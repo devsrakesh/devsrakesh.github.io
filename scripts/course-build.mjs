@@ -80,7 +80,7 @@ async function main() {
     // Compile Syllabus Chapters list
     const syllabusListHtml = course.chapters.map((ch, idx) => `
       <div class="chapter-item">
-        <div class="chapter-item-number">0${idx + 1}</div>
+        <div class="chapter-item-number">${String(idx + 1).padStart(2, '0')}</div>
         <div>
           <h3 class="chapter-item-title">
             <a href="/courses/${course.id}/chapters/${ch.slug}.html">${escapeHtml(ch.title)}</a>

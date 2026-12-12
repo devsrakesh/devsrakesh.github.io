@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZEG7EVY91Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZEG7EVY91Z');
+</script>
+
+<title>Containers with Docker — DevOps Learning Notes — Rakesh Rajput</title>
+<meta name="description" content="Images, layers, a small runtime, and a compose file you can hand to someone else." />
+<meta name="author" content="Rakesh Rajput" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<link rel="canonical" href="https://devsrakesh.github.io/courses/devops/chapters/4-containers-with-docker.html" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://devsrakesh.github.io/courses/devops/chapters/4-containers-with-docker.html" />
+<meta property="og:title" content="Containers with Docker — DevOps Learning Notes" />
+<meta property="og:description" content="Images, layers, a small runtime, and a compose file you can hand to someone else." />
+<meta property="og:image" content="https://devsrakesh.github.io/og-image.png" />
+<meta property="og:site_name" content="Rakesh Rajput — Portfolio" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Containers with Docker — DevOps Learning Notes" />
+<meta name="twitter:description" content="Images, layers, a small runtime, and a compose file you can hand to someone else." />
+<meta name="twitter:image" content="https://devsrakesh.github.io/og-image.png" />
+
+<!-- Favicon -->
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/courses/style.css" />
+<link rel="stylesheet" href="/assets/site.css" />
+<link rel="stylesheet" href="/assets/editorial.css" />
+<script type="module" src="/assets/site.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#page-content">Skip to content</a>
+
+<header class="site-header">
+  <nav class="container navigation" aria-label="Main navigation">
+    <a class="wordmark" href="/" aria-label="Rakesh Rajput home"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a>
+    <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button>
+    <div class="navigation-links" id="site-navigation">
+      <a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Work</a><a href="/#experience">Worked with</a><a href="/blog/">Writing</a><a href="/courses/">Learning</a>
+    </div>
+    <a class="button button-small" href="/#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<article class="chapter-page" id="page-content">
+  <div class="container chapter-container">
+    <a href="/courses/devops/" class="chapter-back">&larr; Course syllabus</a>
+
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="chapter-number">Chapter 4</span>
+      </div>
+      <h1 class="chapter-title">Containers with Docker</h1>
+      <p class="chapter-excerpt">Images, layers, a small runtime, and a compose file you can hand to someone else.</p>
+    </header>
+
+    <div class="chapter-body">
+<p>A container is a packaged process with its own filesystem. It is not a virtual machine, and it does not remove the need to understand Linux.</p>
+<h2>What to study</h2>
+<ul>
+<li>Image versus container, and what a layer is</li>
+<li>A Dockerfile: base image, <code>WORKDIR</code>, copy, install, <code>USER</code>, <code>EXPOSE</code>, <code>CMD</code></li>
+<li>Build cache, and why the order of instructions changes rebuild time</li>
+<li>Tags, and why <code>latest</code> is a poor production name</li>
+<li>Ports, environment variables, and volumes</li>
+<li>Logs: the process writes to stdout and stderr, and the host collects them</li>
+<li>Docker Compose for a local app plus a database</li>
+<li>Image size, a non-root user, and a <code>.dockerignore</code></li>
+</ul>
+<h2>Lab</h2>
+<p>Containerise the small app from earlier chapters. Pin the base image. Run it as a non-root user. Add a health check. Bring the app and a database up with Compose, then tear them down without deleting the named volume by accident.</p>
+<h2>Before you move on</h2>
+<p>A teammate can build the same image from the Dockerfile and get the same process listening on the same port.</p>
+
+    </div>
+
+    <footer class="chapter-nav-footer">
+      <div class="chapter-nav-prev">
+        
+        <a href="/courses/devops/chapters/3-networking-dns-and-tls.html" class="chapter-nav-btn prev-btn">
+          <span class="chapter-nav-label">&larr; Previous</span>
+          <span class="chapter-nav-title">Networking, DNS, and TLS</span>
+        </a>
+      
+      </div>
+      <div class="chapter-nav-next">
+        
+        <a href="/courses/devops/chapters/5-continuous-delivery.html" class="chapter-nav-btn next-btn">
+          <span class="chapter-nav-label">Next &rarr;</span>
+          <span class="chapter-nav-title">Continuous delivery</span>
+        </a>
+      
+      </div>
+    </footer>
+  </div>
+</article>
+
+<footer class="site-footer"><div class="container"><a class="wordmark" href="/"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a><span>© <span data-current-year>2026</span> Rakesh Rajput. Built with intention.</span><a href="/#contact">Let’s talk ↗</a></div></footer>
+
+</body>
+</html>

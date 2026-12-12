@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZEG7EVY91Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZEG7EVY91Z');
+</script>
+
+<title>ECS and Fargate — DevOps Learning Notes — Rakesh Rajput</title>
+<meta name="description" content="A task definition, a service, a load balancer, and a rolling deploy that can stop itself." />
+<meta name="author" content="Rakesh Rajput" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<link rel="canonical" href="https://devsrakesh.github.io/courses/devops/chapters/9-ecs-and-fargate.html" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://devsrakesh.github.io/courses/devops/chapters/9-ecs-and-fargate.html" />
+<meta property="og:title" content="ECS and Fargate — DevOps Learning Notes" />
+<meta property="og:description" content="A task definition, a service, a load balancer, and a rolling deploy that can stop itself." />
+<meta property="og:image" content="https://devsrakesh.github.io/og-image.png" />
+<meta property="og:site_name" content="Rakesh Rajput — Portfolio" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="ECS and Fargate — DevOps Learning Notes" />
+<meta name="twitter:description" content="A task definition, a service, a load balancer, and a rolling deploy that can stop itself." />
+<meta name="twitter:image" content="https://devsrakesh.github.io/og-image.png" />
+
+<!-- Favicon -->
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/courses/style.css" />
+<link rel="stylesheet" href="/assets/site.css" />
+<link rel="stylesheet" href="/assets/editorial.css" />
+<script type="module" src="/assets/site.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#page-content">Skip to content</a>
+
+<header class="site-header">
+  <nav class="container navigation" aria-label="Main navigation">
+    <a class="wordmark" href="/" aria-label="Rakesh Rajput home"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a>
+    <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button>
+    <div class="navigation-links" id="site-navigation">
+      <a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Work</a><a href="/#experience">Worked with</a><a href="/blog/">Writing</a><a href="/courses/">Learning</a>
+    </div>
+    <a class="button button-small" href="/#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<article class="chapter-page" id="page-content">
+  <div class="container chapter-container">
+    <a href="/courses/devops/" class="chapter-back">&larr; Course syllabus</a>
+
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="chapter-number">Chapter 9</span>
+      </div>
+      <h1 class="chapter-title">ECS and Fargate</h1>
+      <p class="chapter-excerpt">A task definition, a service, a load balancer, and a rolling deploy that can stop itself.</p>
+    </header>
+
+    <div class="chapter-body">
+<p>Not every service needs a Kubernetes cluster. ECS on Fargate is a direct way to run the same image from your pipeline, without managing nodes.</p>
+<h2>What to study</h2>
+<ul>
+<li>A cluster, a task definition, and a service</li>
+<li>CPU and memory as the size of the task, and a health check the load balancer understands</li>
+<li>awsvpc networking: the task has its own address in the subnet</li>
+<li>A task role for AWS API calls, separate from the image</li>
+<li>Service Connect or a load-balancer target group, and when each one fits</li>
+<li>A rolling deployment and a circuit breaker that rolls back when new tasks fail health checks</li>
+<li>Logs to the collector you already chose, not only to the ECS console</li>
+<li>One image, two roles: the same build can be the API and the worker if the command differs</li>
+</ul>
+<h2>Lab</h2>
+<p>Deploy the sample image to a Fargate service behind the load balancer from chapter 6. Use the commit SHA as the image tag. Ship a bad health check and confirm the circuit breaker returns the service to the previous task definition.</p>
+<h2>Before you move on</h2>
+<p>You can deploy from the pipeline, name the task definition that is serving traffic, and put the previous one back.</p>
+
+    </div>
+
+    <footer class="chapter-nav-footer">
+      <div class="chapter-nav-prev">
+        
+        <a href="/courses/devops/chapters/8-kubernetes-helm-and-gitops.html" class="chapter-nav-btn prev-btn">
+          <span class="chapter-nav-label">&larr; Previous</span>
+          <span class="chapter-nav-title">Kubernetes, Helm, and GitOps</span>
+        </a>
+      
+      </div>
+      <div class="chapter-nav-next">
+        
+        <a href="/courses/devops/chapters/10-observability.html" class="chapter-nav-btn next-btn">
+          <span class="chapter-nav-label">Next &rarr;</span>
+          <span class="chapter-nav-title">Observability</span>
+        </a>
+      
+      </div>
+    </footer>
+  </div>
+</article>
+
+<footer class="site-footer"><div class="container"><a class="wordmark" href="/"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a><span>© <span data-current-year>2026</span> Rakesh Rajput. Built with intention.</span><a href="/#contact">Let’s talk ↗</a></div></footer>
+
+</body>
+</html>

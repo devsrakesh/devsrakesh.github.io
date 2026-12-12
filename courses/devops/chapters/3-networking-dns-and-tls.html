@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZEG7EVY91Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZEG7EVY91Z');
+</script>
+
+<title>Networking, DNS, and TLS — DevOps Learning Notes — Rakesh Rajput</title>
+<meta name="description" content="How a request finds a host, which ports are open, and how HTTPS certificates get there." />
+<meta name="author" content="Rakesh Rajput" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<link rel="canonical" href="https://devsrakesh.github.io/courses/devops/chapters/3-networking-dns-and-tls.html" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://devsrakesh.github.io/courses/devops/chapters/3-networking-dns-and-tls.html" />
+<meta property="og:title" content="Networking, DNS, and TLS — DevOps Learning Notes" />
+<meta property="og:description" content="How a request finds a host, which ports are open, and how HTTPS certificates get there." />
+<meta property="og:image" content="https://devsrakesh.github.io/og-image.png" />
+<meta property="og:site_name" content="Rakesh Rajput — Portfolio" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Networking, DNS, and TLS — DevOps Learning Notes" />
+<meta name="twitter:description" content="How a request finds a host, which ports are open, and how HTTPS certificates get there." />
+<meta name="twitter:image" content="https://devsrakesh.github.io/og-image.png" />
+
+<!-- Favicon -->
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/courses/style.css" />
+<link rel="stylesheet" href="/assets/site.css" />
+<link rel="stylesheet" href="/assets/editorial.css" />
+<script type="module" src="/assets/site.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#page-content">Skip to content</a>
+
+<header class="site-header">
+  <nav class="container navigation" aria-label="Main navigation">
+    <a class="wordmark" href="/" aria-label="Rakesh Rajput home"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a>
+    <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button>
+    <div class="navigation-links" id="site-navigation">
+      <a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Work</a><a href="/#experience">Worked with</a><a href="/blog/">Writing</a><a href="/courses/">Learning</a>
+    </div>
+    <a class="button button-small" href="/#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<article class="chapter-page" id="page-content">
+  <div class="container chapter-container">
+    <a href="/courses/devops/" class="chapter-back">&larr; Course syllabus</a>
+
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="chapter-number">Chapter 3</span>
+      </div>
+      <h1 class="chapter-title">Networking, DNS, and TLS</h1>
+      <p class="chapter-excerpt">How a request finds a host, which ports are open, and how HTTPS certificates get there.</p>
+    </header>
+
+    <div class="chapter-body">
+<p>Most production incidents that are called “the app is down” are name resolution, a closed port, a security group, or an expired certificate.</p>
+<h2>What to study</h2>
+<ul>
+<li>IP addresses, ports, TCP, and what a connection timeout means compared with a refused connection</li>
+<li>DNS records you will actually edit: <code>A</code>, <code>CNAME</code>, and a name that points at a load balancer</li>
+<li>HTTP and HTTPS: status codes, headers, and why a health check path must be cheap and specific</li>
+<li>TLS: a certificate, a private key, a chain, and what expiry looks like to a client</li>
+<li>Firewalls and security groups: inbound versus outbound, and least privilege for ports</li>
+<li>Load balancers: a listener, a target, and a health check</li>
+<li>Tools: <code>dig</code>, <code>curl -v</code>, <code>ss</code>, and reading a certificate with <code>openssl</code> or the browser</li>
+</ul>
+<h2>Lab</h2>
+<p>Point a name at a local or cloud HTTP server. Serve it over HTTPS with a real or locally trusted certificate. Confirm the name, the port, and the expiry date from another machine. Then break the health check and watch the target go unhealthy.</p>
+<h2>Before you move on</h2>
+<p>You can trace one request from the name in the browser to the process that answered, and you know which layer failed when it does not.</p>
+
+    </div>
+
+    <footer class="chapter-nav-footer">
+      <div class="chapter-nav-prev">
+        
+        <a href="/courses/devops/chapters/2-git-and-a-shared-workflow.html" class="chapter-nav-btn prev-btn">
+          <span class="chapter-nav-label">&larr; Previous</span>
+          <span class="chapter-nav-title">Git and a shared workflow</span>
+        </a>
+      
+      </div>
+      <div class="chapter-nav-next">
+        
+        <a href="/courses/devops/chapters/4-containers-with-docker.html" class="chapter-nav-btn next-btn">
+          <span class="chapter-nav-label">Next &rarr;</span>
+          <span class="chapter-nav-title">Containers with Docker</span>
+        </a>
+      
+      </div>
+    </footer>
+  </div>
+</article>
+
+<footer class="site-footer"><div class="container"><a class="wordmark" href="/"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a><span>© <span data-current-year>2026</span> Rakesh Rajput. Built with intention.</span><a href="/#contact">Let’s talk ↗</a></div></footer>
+
+</body>
+</html>

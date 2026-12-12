@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZEG7EVY91Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZEG7EVY91Z');
+</script>
+
+<title>Git and a shared workflow — DevOps Learning Notes — Rakesh Rajput</title>
+<meta name="description" content="History you can trust, short-lived branches, and a main branch that stays releasable." />
+<meta name="author" content="Rakesh Rajput" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<link rel="canonical" href="https://devsrakesh.github.io/courses/devops/chapters/2-git-and-a-shared-workflow.html" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://devsrakesh.github.io/courses/devops/chapters/2-git-and-a-shared-workflow.html" />
+<meta property="og:title" content="Git and a shared workflow — DevOps Learning Notes" />
+<meta property="og:description" content="History you can trust, short-lived branches, and a main branch that stays releasable." />
+<meta property="og:image" content="https://devsrakesh.github.io/og-image.png" />
+<meta property="og:site_name" content="Rakesh Rajput — Portfolio" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Git and a shared workflow — DevOps Learning Notes" />
+<meta name="twitter:description" content="History you can trust, short-lived branches, and a main branch that stays releasable." />
+<meta name="twitter:image" content="https://devsrakesh.github.io/og-image.png" />
+
+<!-- Favicon -->
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/courses/style.css" />
+<link rel="stylesheet" href="/assets/site.css" />
+<link rel="stylesheet" href="/assets/editorial.css" />
+<script type="module" src="/assets/site.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#page-content">Skip to content</a>
+
+<header class="site-header">
+  <nav class="container navigation" aria-label="Main navigation">
+    <a class="wordmark" href="/" aria-label="Rakesh Rajput home"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a>
+    <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button>
+    <div class="navigation-links" id="site-navigation">
+      <a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Work</a><a href="/#experience">Worked with</a><a href="/blog/">Writing</a><a href="/courses/">Learning</a>
+    </div>
+    <a class="button button-small" href="/#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<article class="chapter-page" id="page-content">
+  <div class="container chapter-container">
+    <a href="/courses/devops/" class="chapter-back">&larr; Course syllabus</a>
+
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="chapter-number">Chapter 2</span>
+      </div>
+      <h1 class="chapter-title">Git and a shared workflow</h1>
+      <p class="chapter-excerpt">History you can trust, short-lived branches, and a main branch that stays releasable.</p>
+    </header>
+
+    <div class="chapter-body">
+<p>Delivery starts in Git. If the history is messy, the pipeline and the rollback story are messy too.</p>
+<h2>What to study</h2>
+<ul>
+<li>Commits, branches, remotes, and what <code>HEAD</code> points at</li>
+<li>Status, diff, add, commit, log, and show</li>
+<li>Merge and rebase, and when each one is the team rule</li>
+<li>Pull requests: a small diff, a description of the problem, and a check that must pass</li>
+<li>Protected <code>main</code>: no direct pushes, required review, required status checks</li>
+<li>Tags for a release, and why a moving branch is not a release name</li>
+<li><code>.gitignore</code>, and what must never be committed: secrets, <code>.env</code>, keys, and build output</li>
+<li>Recovering a bad commit without rewriting shared history</li>
+</ul>
+<h2>Lab</h2>
+<p>Create a repository with a README, a <code>.gitignore</code>, and a branch protection rule if you have a host that supports it. Open a pull request that changes one file. Tag <code>v0.1.0</code> after it merges.</p>
+<h2>Before you move on</h2>
+<p>Someone else can clone the repository, see why a change landed, and check out the exact release you tagged.</p>
+
+    </div>
+
+    <footer class="chapter-nav-footer">
+      <div class="chapter-nav-prev">
+        
+        <a href="/courses/devops/chapters/1-linux-and-the-shell.html" class="chapter-nav-btn prev-btn">
+          <span class="chapter-nav-label">&larr; Previous</span>
+          <span class="chapter-nav-title">Linux and the shell</span>
+        </a>
+      
+      </div>
+      <div class="chapter-nav-next">
+        
+        <a href="/courses/devops/chapters/3-networking-dns-and-tls.html" class="chapter-nav-btn next-btn">
+          <span class="chapter-nav-label">Next &rarr;</span>
+          <span class="chapter-nav-title">Networking, DNS, and TLS</span>
+        </a>
+      
+      </div>
+    </footer>
+  </div>
+</article>
+
+<footer class="site-footer"><div class="container"><a class="wordmark" href="/"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a><span>© <span data-current-year>2026</span> Rakesh Rajput. Built with intention.</span><a href="/#contact">Let’s talk ↗</a></div></footer>
+
+</body>
+</html>

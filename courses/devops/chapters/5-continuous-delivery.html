@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZEG7EVY91Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZEG7EVY91Z');
+</script>
+
+<title>Continuous delivery — DevOps Learning Notes — Rakesh Rajput</title>
+<meta name="description" content="A pipeline that builds, tests, publishes an immutable image, and can roll back." />
+<meta name="author" content="Rakesh Rajput" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<link rel="canonical" href="https://devsrakesh.github.io/courses/devops/chapters/5-continuous-delivery.html" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://devsrakesh.github.io/courses/devops/chapters/5-continuous-delivery.html" />
+<meta property="og:title" content="Continuous delivery — DevOps Learning Notes" />
+<meta property="og:description" content="A pipeline that builds, tests, publishes an immutable image, and can roll back." />
+<meta property="og:image" content="https://devsrakesh.github.io/og-image.png" />
+<meta property="og:site_name" content="Rakesh Rajput — Portfolio" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Continuous delivery — DevOps Learning Notes" />
+<meta name="twitter:description" content="A pipeline that builds, tests, publishes an immutable image, and can roll back." />
+<meta name="twitter:image" content="https://devsrakesh.github.io/og-image.png" />
+
+<!-- Favicon -->
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/courses/style.css" />
+<link rel="stylesheet" href="/assets/site.css" />
+<link rel="stylesheet" href="/assets/editorial.css" />
+<script type="module" src="/assets/site.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#page-content">Skip to content</a>
+
+<header class="site-header">
+  <nav class="container navigation" aria-label="Main navigation">
+    <a class="wordmark" href="/" aria-label="Rakesh Rajput home"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a>
+    <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button>
+    <div class="navigation-links" id="site-navigation">
+      <a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Work</a><a href="/#experience">Worked with</a><a href="/blog/">Writing</a><a href="/courses/">Learning</a>
+    </div>
+    <a class="button button-small" href="/#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<article class="chapter-page" id="page-content">
+  <div class="container chapter-container">
+    <a href="/courses/devops/" class="chapter-back">&larr; Course syllabus</a>
+
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="chapter-number">Chapter 5</span>
+      </div>
+      <h1 class="chapter-title">Continuous delivery</h1>
+      <p class="chapter-excerpt">A pipeline that builds, tests, publishes an immutable image, and can roll back.</p>
+    </header>
+
+    <div class="chapter-body">
+<p>If a release depends on someone’s laptop, it is not a release process. The pipeline is the only way an image should reach a registry.</p>
+<h2>What to study</h2>
+<ul>
+<li>What a workflow runs on, and why the runner is not your machine</li>
+<li>Triggers: pull request versus push to <code>main</code></li>
+<li>Jobs, steps, caching, and artifacts</li>
+<li>Tests that must pass before an image is published</li>
+<li>A container registry: immutable tags, a scan on push, and who may pull</li>
+<li>Environments and secrets kept in the CI system, not in the repository</li>
+<li>A manual approval before production</li>
+<li>Rollback: redeploy the previous immutable tag, and a circuit breaker that stops a bad rollout</li>
+</ul>
+<h2>Lab</h2>
+<p>On every pull request, install dependencies, run tests, and build the image without pushing it. On <code>main</code>, push an image tagged with the commit SHA. Add a second job that deploys only when you approve it. Practice rolling back by deploying the previous SHA.</p>
+<h2>Before you move on</h2>
+<p>You can point at the exact image that is in production, and you can put the previous image back without rebuilding.</p>
+
+    </div>
+
+    <footer class="chapter-nav-footer">
+      <div class="chapter-nav-prev">
+        
+        <a href="/courses/devops/chapters/4-containers-with-docker.html" class="chapter-nav-btn prev-btn">
+          <span class="chapter-nav-label">&larr; Previous</span>
+          <span class="chapter-nav-title">Containers with Docker</span>
+        </a>
+      
+      </div>
+      <div class="chapter-nav-next">
+        
+        <a href="/courses/devops/chapters/6-aws-foundations.html" class="chapter-nav-btn next-btn">
+          <span class="chapter-nav-label">Next &rarr;</span>
+          <span class="chapter-nav-title">AWS foundations</span>
+        </a>
+      
+      </div>
+    </footer>
+  </div>
+</article>
+
+<footer class="site-footer"><div class="container"><a class="wordmark" href="/"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a><span>© <span data-current-year>2026</span> Rakesh Rajput. Built with intention.</span><a href="/#contact">Let’s talk ↗</a></div></footer>
+
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZEG7EVY91Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZEG7EVY91Z');
+</script>
+
+<title>Run a small platform — DevOps Learning Notes — Rakesh Rajput</title>
+<meta name="description" content="Put the earlier chapters on one system: many apps, one gateway, a pipeline, and a dashboard." />
+<meta name="author" content="Rakesh Rajput" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<link rel="canonical" href="https://devsrakesh.github.io/courses/devops/chapters/12-run-a-small-platform.html" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://devsrakesh.github.io/courses/devops/chapters/12-run-a-small-platform.html" />
+<meta property="og:title" content="Run a small platform — DevOps Learning Notes" />
+<meta property="og:description" content="Put the earlier chapters on one system: many apps, one gateway, a pipeline, and a dashboard." />
+<meta property="og:image" content="https://devsrakesh.github.io/og-image.png" />
+<meta property="og:site_name" content="Rakesh Rajput — Portfolio" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Run a small platform — DevOps Learning Notes" />
+<meta name="twitter:description" content="Put the earlier chapters on one system: many apps, one gateway, a pipeline, and a dashboard." />
+<meta name="twitter:image" content="https://devsrakesh.github.io/og-image.png" />
+
+<!-- Favicon -->
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/courses/style.css" />
+<link rel="stylesheet" href="/assets/site.css" />
+<link rel="stylesheet" href="/assets/editorial.css" />
+<script type="module" src="/assets/site.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#page-content">Skip to content</a>
+
+<header class="site-header">
+  <nav class="container navigation" aria-label="Main navigation">
+    <a class="wordmark" href="/" aria-label="Rakesh Rajput home"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a>
+    <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button>
+    <div class="navigation-links" id="site-navigation">
+      <a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Work</a><a href="/#experience">Worked with</a><a href="/blog/">Writing</a><a href="/courses/">Learning</a>
+    </div>
+    <a class="button button-small" href="/#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<article class="chapter-page" id="page-content">
+  <div class="container chapter-container">
+    <a href="/courses/devops/" class="chapter-back">&larr; Course syllabus</a>
+
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="chapter-number">Chapter 12</span>
+      </div>
+      <h1 class="chapter-title">Run a small platform</h1>
+      <p class="chapter-excerpt">Put the earlier chapters on one system: many apps, one gateway, a pipeline, and a dashboard.</p>
+    </header>
+
+    <div class="chapter-body">
+<p>This is the end of the path. The point is not more tools. The point is one system you can draw, change through Git, and explain when it fails.</p>
+<h2>What to build</h2>
+<p>Carry the sample app into a platform with these pieces:</p>
+<ul>
+<li>Two apps and one worker, from images built by their own pipelines</li>
+<li>A gateway or load balancer that routes by hostname</li>
+<li>TLS for each hostname you intend to serve</li>
+<li>Terraform for the network and the services, with separate state for dev and production</li>
+<li>Dev deploys from <code>main</code>. Production deploys only when you approve</li>
+<li>Prometheus scraping the tasks, one Grafana dashboard, a certificate probe, and an email alert</li>
+<li>A task role, a private bucket, and no access keys in the image</li>
+<li>A rollback you have performed once</li>
+</ul>
+<h2>What to study while you build</h2>
+<ul>
+<li>A domain registry: the gateway asks which app owns a hostname, and refuses names it does not know</li>
+<li>Shared certificates so a second gateway replica does not request its own</li>
+<li>Background jobs on a queue, with a lease so two workers do not do the same sweep</li>
+<li>A circuit breaker on the rolling deploy</li>
+<li>The difference between a platform you operate and a server you logged into once</li>
+</ul>
+<h2>Exit checklist</h2>
+<p>You can draw the request path from the user to the data store. You can name the Git commit in production. You can show the dashboard for the last deploy. You can put the previous image back, and you can say what the alert will do if the certificate is about to expire.</p>
+<p>Official references, when you want the source rather than a summary: the <a href="https://docs.docker.com/">Docker docs</a>, the <a href="https://developer.hashicorp.com/terraform/docs">Terraform docs</a>, the <a href="https://docs.aws.amazon.com/">AWS documentation</a>, the <a href="https://kubernetes.io/docs/home/">Kubernetes docs</a>, and the <a href="https://prometheus.io/docs/introduction/overview/">Prometheus docs</a>.</p>
+
+    </div>
+
+    <footer class="chapter-nav-footer">
+      <div class="chapter-nav-prev">
+        
+        <a href="/courses/devops/chapters/11-security-and-reliability.html" class="chapter-nav-btn prev-btn">
+          <span class="chapter-nav-label">&larr; Previous</span>
+          <span class="chapter-nav-title">Security and reliability</span>
+        </a>
+      
+      </div>
+      <div class="chapter-nav-next">
+        
+      </div>
+    </footer>
+  </div>
+</article>
+
+<footer class="site-footer"><div class="container"><a class="wordmark" href="/"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a><span>© <span data-current-year>2026</span> Rakesh Rajput. Built with intention.</span><a href="/#contact">Let’s talk ↗</a></div></footer>
+
+</body>
+</html>
