@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZEG7EVY91Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZEG7EVY91Z');
+</script>
+
+<title>Authentication and data security — Next.js Learning Notes — Rakesh Rajput</title>
+<meta name="description" content="Sessions, protected UI, and the rule that a secret never reaches a Client Component." />
+<meta name="author" content="Rakesh Rajput" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<link rel="canonical" href="https://devsrakesh.github.io/courses/nextjs/chapters/12-authentication-and-security.html" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://devsrakesh.github.io/courses/nextjs/chapters/12-authentication-and-security.html" />
+<meta property="og:title" content="Authentication and data security — Next.js Learning Notes" />
+<meta property="og:description" content="Sessions, protected UI, and the rule that a secret never reaches a Client Component." />
+<meta property="og:image" content="https://devsrakesh.github.io/og-image.png" />
+<meta property="og:site_name" content="Rakesh Rajput — Portfolio" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Authentication and data security — Next.js Learning Notes" />
+<meta name="twitter:description" content="Sessions, protected UI, and the rule that a secret never reaches a Client Component." />
+<meta name="twitter:image" content="https://devsrakesh.github.io/og-image.png" />
+
+<!-- Favicon -->
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/courses/style.css" />
+<link rel="stylesheet" href="/assets/site.css" />
+<link rel="stylesheet" href="/assets/editorial.css" />
+<script type="module" src="/assets/site.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#page-content">Skip to content</a>
+
+<header class="site-header">
+  <nav class="container navigation" aria-label="Main navigation">
+    <a class="wordmark" href="/" aria-label="Rakesh Rajput home"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a>
+    <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button>
+    <div class="navigation-links" id="site-navigation">
+      <a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Work</a><a href="/#experience">Worked with</a><a href="/blog/">Writing</a><a href="/courses/">Learning</a>
+    </div>
+    <a class="button button-small" href="/#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<article class="chapter-page" id="page-content">
+  <div class="container chapter-container">
+    <a href="/courses/nextjs/" class="chapter-back">&larr; Course syllabus</a>
+
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="chapter-number">Chapter 12</span>
+      </div>
+      <h1 class="chapter-title">Authentication and data security</h1>
+      <p class="chapter-excerpt">Sessions, protected UI, and the rule that a secret never reaches a Client Component.</p>
+    </header>
+
+    <div class="chapter-body">
+<p>Read <a href="https://nextjs.org/docs/app/guides/authentication">Authentication</a>, <a href="https://nextjs.org/docs/app/guides/authentication-with-cache-components">authentication with Cache Components</a>, and <a href="https://nextjs.org/docs/app/guides/data-security">data security</a>.</p>
+<h2>What to study</h2>
+<ul>
+<li>Proxy can send someone to a login page. It is not your session system. Check the session where the data is read or written</li>
+<li>Read the session in a Server Component, a Server Function, or a Route Handler</li>
+<li>With Cache Components, keep the shell cacheable and read the session in a dynamic hole so one user&#39;s name is not cached for everyone</li>
+<li>Cookies via <code>cookies()</code> from <code>next/headers</code>. In current Next.js this API is async</li>
+<li><code>forbidden</code> and <code>unauthorized</code> when <code>authInterrupts</code> is on</li>
+<li>Data security: a Server Component can see secrets. Anything you pass into a Client Component is public</li>
+<li>Do not pass a token, a database row you did not mean to show, or a service-role key across that boundary</li>
+<li>Server Functions are public POST endpoints. Authorize inside each one</li>
+</ul>
+<h2>Lab</h2>
+<p>Add a login that sets a session cookie and a logout action that clears it. Show the user&#39;s name in a small dynamic region. Cache the marketing layout. Confirm the cached shell does not contain the other user&#39;s name. Call a Server Function while logged out and confirm it rejects the call.</p>
+<h2>Before you move on</h2>
+<p>You can list every value that crosses into a Client Component and say why it is safe.</p>
+<p>Official guide: <a href="https://nextjs.org/docs/app/guides/environment-variables">environment variables</a>, for <code>NEXT_PUBLIC_</code> versus server-only names.</p>
+
+    </div>
+
+    <footer class="chapter-nav-footer">
+      <div class="chapter-nav-prev">
+        
+        <a href="/courses/nextjs/chapters/11-metadata-and-seo.html" class="chapter-nav-btn prev-btn">
+          <span class="chapter-nav-label">&larr; Previous</span>
+          <span class="chapter-nav-title">Metadata, sitemaps, and OG images</span>
+        </a>
+      
+      </div>
+      <div class="chapter-nav-next">
+        
+        <a href="/courses/nextjs/chapters/13-testing.html" class="chapter-nav-btn next-btn">
+          <span class="chapter-nav-label">Next &rarr;</span>
+          <span class="chapter-nav-title">Testing</span>
+        </a>
+      
+      </div>
+    </footer>
+  </div>
+</article>
+
+<footer class="site-footer"><div class="container"><a class="wordmark" href="/"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a><span>© <span data-current-year>2026</span> Rakesh Rajput. Built with intention.</span><a href="/#contact">Let’s talk ↗</a></div></footer>
+
+</body>
+</html>

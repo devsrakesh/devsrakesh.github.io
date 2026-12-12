@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZEG7EVY91Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZEG7EVY91Z');
+</script>
+
+<title>Production, self-hosting, and upgrades — Next.js Learning Notes — Rakesh Rajput</title>
+<meta name="description" content="Read the build, deploy or self-host, and move an older app onto the current model." />
+<meta name="author" content="Rakesh Rajput" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<link rel="canonical" href="https://devsrakesh.github.io/courses/nextjs/chapters/14-production-and-upgrades.html" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://devsrakesh.github.io/courses/nextjs/chapters/14-production-and-upgrades.html" />
+<meta property="og:title" content="Production, self-hosting, and upgrades — Next.js Learning Notes" />
+<meta property="og:description" content="Read the build, deploy or self-host, and move an older app onto the current model." />
+<meta property="og:image" content="https://devsrakesh.github.io/og-image.png" />
+<meta property="og:site_name" content="Rakesh Rajput — Portfolio" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Production, self-hosting, and upgrades — Next.js Learning Notes" />
+<meta name="twitter:description" content="Read the build, deploy or self-host, and move an older app onto the current model." />
+<meta name="twitter:image" content="https://devsrakesh.github.io/og-image.png" />
+
+<!-- Favicon -->
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/courses/style.css" />
+<link rel="stylesheet" href="/assets/site.css" />
+<link rel="stylesheet" href="/assets/editorial.css" />
+<script type="module" src="/assets/site.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#page-content">Skip to content</a>
+
+<header class="site-header">
+  <nav class="container navigation" aria-label="Main navigation">
+    <a class="wordmark" href="/" aria-label="Rakesh Rajput home"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a>
+    <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button>
+    <div class="navigation-links" id="site-navigation">
+      <a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Work</a><a href="/#experience">Worked with</a><a href="/blog/">Writing</a><a href="/courses/">Learning</a>
+    </div>
+    <a class="button button-small" href="/#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<article class="chapter-page" id="page-content">
+  <div class="container chapter-container">
+    <a href="/courses/nextjs/" class="chapter-back">&larr; Course syllabus</a>
+
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="chapter-number">Chapter 14</span>
+      </div>
+      <h1 class="chapter-title">Production, self-hosting, and upgrades</h1>
+      <p class="chapter-excerpt">Read the build, deploy or self-host, and move an older app onto the current model.</p>
+    </header>
+
+    <div class="chapter-body">
+<p>Read <a href="https://nextjs.org/docs/app/getting-started/deploying">Deploying</a>, <a href="https://nextjs.org/docs/app/guides/self-hosting">self-hosting</a>, <a href="https://nextjs.org/docs/app/guides/production-checklist">the production checklist</a>, and <a href="https://nextjs.org/docs/app/guides/upgrading/version-16">upgrading to version 16</a>.</p>
+<h2>What to study</h2>
+<ul>
+<li><code>next build</code> and how to read the route table: static, dynamic, and partial</li>
+<li>Environment variables on the host, not in Git. Rebuild when a server variable changes if the platform inlines it at build time</li>
+<li>Vercel is the default host in the docs. Self-hosting is a Node server, a Docker image, or a static export</li>
+<li>A static export cannot use Server Functions, Proxy, or request-time rendering. Know that before you choose it</li>
+<li>Adapters when a platform needs to hook the build. Most apps never write one</li>
+<li>OpenTelemetry and <code>instrumentation.ts</code> when you want traces at startup</li>
+<li><code>after</code> for work that can finish after the response. A durable job system when the work must survive a crash</li>
+<li>Upgrading: codemods, then the version guides. Version 16 renames Middleware to Proxy and expects Cache Components on new apps</li>
+<li>Moving from the Pages Router, Create React App, or Vite is a separate migration. Do it only when you have the App Router chapters above</li>
+<li>The <a href="https://nextjs.org/docs/app/guides/production-checklist">production checklist</a>: images, fonts, caching, errors, and a measured bundle</li>
+</ul>
+<h2>Lab</h2>
+<p>Run <code>next build</code> and write down which routes are prerendered. Deploy once to a host, or run <code>next start</code> behind the Node server the self-hosting guide describes. Ship one environment variable that the server can read and the client cannot. If you have an older app, run the version 16 upgrade guide on a branch and fix Proxy and Cache Components before you merge.</p>
+<h2>Before you move on</h2>
+<p>You can explain the build output, name the host, and point at the official page for any feature this course did not go deep on.</p>
+<p>The full index of the docs is <a href="https://nextjs.org/docs">nextjs.org/docs</a>. The React side of the same model is <a href="https://react.dev/">react.dev</a>.</p>
+
+    </div>
+
+    <footer class="chapter-nav-footer">
+      <div class="chapter-nav-prev">
+        
+        <a href="/courses/nextjs/chapters/13-testing.html" class="chapter-nav-btn prev-btn">
+          <span class="chapter-nav-label">&larr; Previous</span>
+          <span class="chapter-nav-title">Testing</span>
+        </a>
+      
+      </div>
+      <div class="chapter-nav-next">
+        
+      </div>
+    </footer>
+  </div>
+</article>
+
+<footer class="site-footer"><div class="container"><a class="wordmark" href="/"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a><span>© <span data-current-year>2026</span> Rakesh Rajput. Built with intention.</span><a href="/#contact">Let’s talk ↗</a></div></footer>
+
+</body>
+</html>

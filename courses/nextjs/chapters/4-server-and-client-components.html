@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZEG7EVY91Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZEG7EVY91Z');
+</script>
+
+<title>Server and Client Components — Next.js Learning Notes — Rakesh Rajput</title>
+<meta name="description" content="Where a component runs, the use client boundary, and how to keep the client leaf small." />
+<meta name="author" content="Rakesh Rajput" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<link rel="canonical" href="https://devsrakesh.github.io/courses/nextjs/chapters/4-server-and-client-components.html" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://devsrakesh.github.io/courses/nextjs/chapters/4-server-and-client-components.html" />
+<meta property="og:title" content="Server and Client Components — Next.js Learning Notes" />
+<meta property="og:description" content="Where a component runs, the use client boundary, and how to keep the client leaf small." />
+<meta property="og:image" content="https://devsrakesh.github.io/og-image.png" />
+<meta property="og:site_name" content="Rakesh Rajput — Portfolio" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Server and Client Components — Next.js Learning Notes" />
+<meta name="twitter:description" content="Where a component runs, the use client boundary, and how to keep the client leaf small." />
+<meta name="twitter:image" content="https://devsrakesh.github.io/og-image.png" />
+
+<!-- Favicon -->
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/courses/style.css" />
+<link rel="stylesheet" href="/assets/site.css" />
+<link rel="stylesheet" href="/assets/editorial.css" />
+<script type="module" src="/assets/site.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#page-content">Skip to content</a>
+
+<header class="site-header">
+  <nav class="container navigation" aria-label="Main navigation">
+    <a class="wordmark" href="/" aria-label="Rakesh Rajput home"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a>
+    <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button>
+    <div class="navigation-links" id="site-navigation">
+      <a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Work</a><a href="/#experience">Worked with</a><a href="/blog/">Writing</a><a href="/courses/">Learning</a>
+    </div>
+    <a class="button button-small" href="/#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<article class="chapter-page" id="page-content">
+  <div class="container chapter-container">
+    <a href="/courses/nextjs/" class="chapter-back">&larr; Course syllabus</a>
+
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="chapter-number">Chapter 4</span>
+      </div>
+      <h1 class="chapter-title">Server and Client Components</h1>
+      <p class="chapter-excerpt">Where a component runs, the use client boundary, and how to keep the client leaf small.</p>
+    </header>
+
+    <div class="chapter-body">
+<p>Read <a href="https://nextjs.org/docs/app/getting-started/server-and-client-components">Server and Client Components</a> and <a href="https://nextjs.org/docs/app/guides/server-and-client-boundary">the server and client boundary</a>.</p>
+<h2>What to study</h2>
+<ul>
+<li>Server Components are the default in the App Router. They can read data, files, and secrets that must not ship to the browser</li>
+<li><code>&#39;use client&#39;</code> marks a Client Component and everything it imports, unless that import is a Server Component passed in as a child or prop</li>
+<li>You cannot import a Server Component into a Client Component. Pass it as <code>children</code> instead</li>
+<li>Browser-only APIs, state, and effects belong in Client Components</li>
+<li>Serialization: props that cross the boundary must be data the client can receive</li>
+<li>Composition: fetch on the server, pass the result into a small client leaf</li>
+<li>The App Router uses React&#39;s current framework channel, including the stable React 19 changes. The Pages Router uses the React version in <code>package.json</code></li>
+</ul>
+<h2>Lab</h2>
+<p>Build a page that loads a list on the server and a like button on the client. Put <code>&#39;use client&#39;</code> only on the button file. Try to import the server list into the button and read the error. Then pass the list as children and confirm it works.</p>
+<h2>Before you move on</h2>
+<p>You can draw the boundary in a component tree and say which files ship to the browser.</p>
+<p>Official guide: <a href="https://nextjs.org/docs/app/guides/data-security">data security</a>, for what must never cross that boundary.</p>
+
+    </div>
+
+    <footer class="chapter-nav-footer">
+      <div class="chapter-nav-prev">
+        
+        <a href="/courses/nextjs/chapters/3-linking-and-navigating.html" class="chapter-nav-btn prev-btn">
+          <span class="chapter-nav-label">&larr; Previous</span>
+          <span class="chapter-nav-title">Linking and navigating</span>
+        </a>
+      
+      </div>
+      <div class="chapter-nav-next">
+        
+        <a href="/courses/nextjs/chapters/5-css-fonts-and-images.html" class="chapter-nav-btn next-btn">
+          <span class="chapter-nav-label">Next &rarr;</span>
+          <span class="chapter-nav-title">CSS, fonts, and images</span>
+        </a>
+      
+      </div>
+    </footer>
+  </div>
+</article>
+
+<footer class="site-footer"><div class="container"><a class="wordmark" href="/"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a><span>© <span data-current-year>2026</span> Rakesh Rajput. Built with intention.</span><a href="/#contact">Let’s talk ↗</a></div></footer>
+
+</body>
+</html>

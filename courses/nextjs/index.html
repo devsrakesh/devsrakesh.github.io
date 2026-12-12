@@ -14,7 +14,7 @@
 </script>
 
 <title>Next.js Learning Notes — Courses — Rakesh Rajput</title>
-<meta name="description" content="A practical study outline from routing fundamentals to deployment." />
+<meta name="description" content="The current App Router path, following the official Next.js guides from install to production." />
 <meta name="author" content="Rakesh Rajput" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <link rel="canonical" href="https://devsrakesh.github.io/courses/nextjs/" />
@@ -23,14 +23,14 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://devsrakesh.github.io/courses/nextjs/" />
 <meta property="og:title" content="Next.js Learning Notes" />
-<meta property="og:description" content="A practical study outline from routing fundamentals to deployment." />
+<meta property="og:description" content="The current App Router path, following the official Next.js guides from install to production." />
 <meta property="og:image" content="https://devsrakesh.github.io/og-image.png" />
 <meta property="og:site_name" content="Rakesh Rajput — Portfolio" />
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Next.js Learning Notes" />
-<meta name="twitter:description" content="A practical study outline from routing fundamentals to deployment." />
+<meta name="twitter:description" content="The current App Router path, following the official Next.js guides from install to production." />
 <meta name="twitter:image" content="https://devsrakesh.github.io/og-image.png" />
 
 <!-- Favicon -->
@@ -66,17 +66,19 @@
 
     <header class="course-header">
       <div class="course-meta-row">
-        <span class="course-badge">Foundational to Intermediate</span>
+        <span class="course-badge">Foundational to production</span>
         <span class="course-badge">Self-paced</span>
-        <span class="tag">Next.js</span><span class="tag">React</span><span class="tag">Deployment</span>
+        <span class="tag">Next.js</span><span class="tag">App Router</span><span class="tag">React</span><span class="tag">Deployment</span>
       </div>
       <h1 class="course-title">Next.js Learning Notes</h1>
-      <p class="course-subtitle">A practical study outline from routing fundamentals to deployment.</p>
-      <p class="course-desc">A growing collection of Next.js learning notes. Start with the study outline and use it to plan hands-on exercises.</p>
+      <p class="course-subtitle">The current App Router path, following the official Next.js guides from install to production.</p>
+      <p class="course-desc">Study the App Router in the same order as the official docs. Each chapter names the guide to read, the ideas to practise, and a lab. The source of truth is nextjs.org/docs.</p>
     </header>
 
     <div class="chapter-body"><h2>How to use these notes</h2>
-<p>The chapter outline covers the topics to study and practise. Work through each section in a small application, record decisions, and expand the notes as you learn.</p>
+<p>These notes follow the official <a href="https://nextjs.org/docs">Next.js documentation</a>. Read the linked guide, then do the lab in one small application you keep for the whole course.</p>
+<p>New apps from <code>create-next-app</code> use the App Router. The Pages Router is still supported. This path does not teach it, except where a guide explains how to move off it.</p>
+<p>Start with installation. Do not skip caching: current apps use Cache Components, not the older <code>fetch</code> cache options.</p>
 </div>
     <div class="syllabus-section">
       <h2 class="syllabus-heading">Course Curriculum</h2>
@@ -86,10 +88,166 @@
         <div class="chapter-item-number">01</div>
         <div>
           <h3 class="chapter-item-title">
-            <a href="/courses/nextjs/chapters/1-next-js-course-index.html">Next.js Course Index</a>
+            <a href="/courses/nextjs/chapters/1-installation-and-structure.html">Installation and project structure</a>
           </h3>
-          <p class="chapter-item-excerpt">A study outline covering routing, data fetching, APIs, testing, SEO, and deployment.</p>
-          <a href="/courses/nextjs/chapters/1-next-js-course-index.html" class="chapter-item-btn">Start Reading &rarr;</a>
+          <p class="chapter-item-excerpt">Create an App Router app and learn which files Next.js treats as routes.</p>
+          <a href="/courses/nextjs/chapters/1-installation-and-structure.html" class="chapter-item-btn">Start Reading &rarr;</a>
+        </div>
+      </div>
+    
+
+      <div class="chapter-item">
+        <div class="chapter-item-number">02</div>
+        <div>
+          <h3 class="chapter-item-title">
+            <a href="/courses/nextjs/chapters/2-layouts-and-pages.html">Layouts and pages</a>
+          </h3>
+          <p class="chapter-item-excerpt">File-based routes, nested layouts, dynamic segments, and groups that do not change the URL.</p>
+          <a href="/courses/nextjs/chapters/2-layouts-and-pages.html" class="chapter-item-btn">Start Reading &rarr;</a>
+        </div>
+      </div>
+    
+
+      <div class="chapter-item">
+        <div class="chapter-item-number">03</div>
+        <div>
+          <h3 class="chapter-item-title">
+            <a href="/courses/nextjs/chapters/3-linking-and-navigating.html">Linking and navigating</a>
+          </h3>
+          <p class="chapter-item-excerpt">Client navigation, prefetch, and what Next.js prerenders before the click.</p>
+          <a href="/courses/nextjs/chapters/3-linking-and-navigating.html" class="chapter-item-btn">Start Reading &rarr;</a>
+        </div>
+      </div>
+    
+
+      <div class="chapter-item">
+        <div class="chapter-item-number">04</div>
+        <div>
+          <h3 class="chapter-item-title">
+            <a href="/courses/nextjs/chapters/4-server-and-client-components.html">Server and Client Components</a>
+          </h3>
+          <p class="chapter-item-excerpt">Where a component runs, the use client boundary, and how to keep the client leaf small.</p>
+          <a href="/courses/nextjs/chapters/4-server-and-client-components.html" class="chapter-item-btn">Start Reading &rarr;</a>
+        </div>
+      </div>
+    
+
+      <div class="chapter-item">
+        <div class="chapter-item-number">05</div>
+        <div>
+          <h3 class="chapter-item-title">
+            <a href="/courses/nextjs/chapters/5-css-fonts-and-images.html">CSS, fonts, and images</a>
+          </h3>
+          <p class="chapter-item-excerpt">Tailwind, CSS Modules, next/font, next/image, and scripts that should not block the page.</p>
+          <a href="/courses/nextjs/chapters/5-css-fonts-and-images.html" class="chapter-item-btn">Start Reading &rarr;</a>
+        </div>
+      </div>
+    
+
+      <div class="chapter-item">
+        <div class="chapter-item-number">06</div>
+        <div>
+          <h3 class="chapter-item-title">
+            <a href="/courses/nextjs/chapters/6-fetching-data.html">Fetching data and streaming</a>
+          </h3>
+          <p class="chapter-item-excerpt">Server fetches, Suspense, and a shell that paints before the slow data arrives.</p>
+          <a href="/courses/nextjs/chapters/6-fetching-data.html" class="chapter-item-btn">Start Reading &rarr;</a>
+        </div>
+      </div>
+    
+
+      <div class="chapter-item">
+        <div class="chapter-item-number">07</div>
+        <div>
+          <h3 class="chapter-item-title">
+            <a href="/courses/nextjs/chapters/7-caching-and-revalidating.html">Caching and revalidating</a>
+          </h3>
+          <p class="chapter-item-excerpt">Cache Components, use cache, cacheLife, and how a mutation refreshes a page.</p>
+          <a href="/courses/nextjs/chapters/7-caching-and-revalidating.html" class="chapter-item-btn">Start Reading &rarr;</a>
+        </div>
+      </div>
+    
+
+      <div class="chapter-item">
+        <div class="chapter-item-number">08</div>
+        <div>
+          <h3 class="chapter-item-title">
+            <a href="/courses/nextjs/chapters/8-mutating-data.html">Mutating data</a>
+          </h3>
+          <p class="chapter-item-excerpt">Server Functions, forms, pending state, and a redirect that happens after the write.</p>
+          <a href="/courses/nextjs/chapters/8-mutating-data.html" class="chapter-item-btn">Start Reading &rarr;</a>
+        </div>
+      </div>
+    
+
+      <div class="chapter-item">
+        <div class="chapter-item-number">09</div>
+        <div>
+          <h3 class="chapter-item-title">
+            <a href="/courses/nextjs/chapters/9-errors-and-loading.html">Errors, not-found, and loading</a>
+          </h3>
+          <p class="chapter-item-excerpt">Expected errors, uncaught exceptions, and the UI for a route that does not exist.</p>
+          <a href="/courses/nextjs/chapters/9-errors-and-loading.html" class="chapter-item-btn">Start Reading &rarr;</a>
+        </div>
+      </div>
+    
+
+      <div class="chapter-item">
+        <div class="chapter-item-number">10</div>
+        <div>
+          <h3 class="chapter-item-title">
+            <a href="/courses/nextjs/chapters/10-route-handlers-and-proxy.html">Route Handlers and Proxy</a>
+          </h3>
+          <p class="chapter-item-excerpt">HTTP endpoints in the app directory, and the file that runs before the request finishes.</p>
+          <a href="/courses/nextjs/chapters/10-route-handlers-and-proxy.html" class="chapter-item-btn">Start Reading &rarr;</a>
+        </div>
+      </div>
+    
+
+      <div class="chapter-item">
+        <div class="chapter-item-number">11</div>
+        <div>
+          <h3 class="chapter-item-title">
+            <a href="/courses/nextjs/chapters/11-metadata-and-seo.html">Metadata, sitemaps, and OG images</a>
+          </h3>
+          <p class="chapter-item-excerpt">Titles, Open Graph, JSON-LD, and a sitemap generated from your routes.</p>
+          <a href="/courses/nextjs/chapters/11-metadata-and-seo.html" class="chapter-item-btn">Start Reading &rarr;</a>
+        </div>
+      </div>
+    
+
+      <div class="chapter-item">
+        <div class="chapter-item-number">12</div>
+        <div>
+          <h3 class="chapter-item-title">
+            <a href="/courses/nextjs/chapters/12-authentication-and-security.html">Authentication and data security</a>
+          </h3>
+          <p class="chapter-item-excerpt">Sessions, protected UI, and the rule that a secret never reaches a Client Component.</p>
+          <a href="/courses/nextjs/chapters/12-authentication-and-security.html" class="chapter-item-btn">Start Reading &rarr;</a>
+        </div>
+      </div>
+    
+
+      <div class="chapter-item">
+        <div class="chapter-item-number">13</div>
+        <div>
+          <h3 class="chapter-item-title">
+            <a href="/courses/nextjs/chapters/13-testing.html">Testing</a>
+          </h3>
+          <p class="chapter-item-excerpt">Unit tests with Vitest or Jest, and one end-to-end path with Playwright.</p>
+          <a href="/courses/nextjs/chapters/13-testing.html" class="chapter-item-btn">Start Reading &rarr;</a>
+        </div>
+      </div>
+    
+
+      <div class="chapter-item">
+        <div class="chapter-item-number">14</div>
+        <div>
+          <h3 class="chapter-item-title">
+            <a href="/courses/nextjs/chapters/14-production-and-upgrades.html">Production, self-hosting, and upgrades</a>
+          </h3>
+          <p class="chapter-item-excerpt">Read the build, deploy or self-host, and move an older app onto the current model.</p>
+          <a href="/courses/nextjs/chapters/14-production-and-upgrades.html" class="chapter-item-btn">Start Reading &rarr;</a>
         </div>
       </div>
     
