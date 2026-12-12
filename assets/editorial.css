@@ -120,7 +120,8 @@ body {
   font-size:11px
 }
 .post-item {
-  padding-block:35px
+  padding-block:35px;
+  transition:background .25s ease
 }
 .post-title-link {
   font-family:var(--display);
@@ -144,7 +145,17 @@ body {
   border-radius:10px;
   padding:32px;
   border-color:var(--line);
-  background:var(--white)
+  background:var(--white);
+  transition:transform .25s ease,box-shadow .25s ease
+}
+@media (hover:hover) and (pointer:fine) {
+  .course-card:hover {
+    transform:translateY(-4px);
+    box-shadow:0 16px 28px -20px #183b3155
+  }
+  .chapter-item:hover,.post-item:hover {
+    background:#f3f2ea
+  }
 }
 .course-card-title {
   font-family:var(--display);
@@ -183,7 +194,8 @@ body {
 .chapter-item {
   border-radius:7px;
   border-color:var(--line);
-  background:var(--white)
+  background:var(--white);
+  transition:background .25s ease
 }
 .chapter-number,.chapter-item-number {
   font-family:var(--sans);
