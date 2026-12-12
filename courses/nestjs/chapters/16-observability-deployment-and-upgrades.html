@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZEG7EVY91Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZEG7EVY91Z');
+</script>
+
+<title>Observability, deployment, and upgrades — NestJS Learning Notes — Rakesh Rajput</title>
+<meta name="description" content="See the running API, ship it, and move an older app onto the current major version." />
+<meta name="author" content="Rakesh Rajput" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<link rel="canonical" href="https://devsrakesh.github.io/courses/nestjs/chapters/16-observability-deployment-and-upgrades.html" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://devsrakesh.github.io/courses/nestjs/chapters/16-observability-deployment-and-upgrades.html" />
+<meta property="og:title" content="Observability, deployment, and upgrades — NestJS Learning Notes" />
+<meta property="og:description" content="See the running API, ship it, and move an older app onto the current major version." />
+<meta property="og:image" content="https://devsrakesh.github.io/og-image.png" />
+<meta property="og:site_name" content="Rakesh Rajput — Portfolio" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Observability, deployment, and upgrades — NestJS Learning Notes" />
+<meta name="twitter:description" content="See the running API, ship it, and move an older app onto the current major version." />
+<meta name="twitter:image" content="https://devsrakesh.github.io/og-image.png" />
+
+<!-- Favicon -->
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/courses/style.css" />
+<link rel="stylesheet" href="/assets/site.css" />
+<link rel="stylesheet" href="/assets/editorial.css" />
+<script type="module" src="/assets/site.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#page-content">Skip to content</a>
+
+<header class="site-header">
+  <nav class="container navigation" aria-label="Main navigation">
+    <a class="wordmark" href="/" aria-label="Rakesh Rajput home"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a>
+    <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button>
+    <div class="navigation-links" id="site-navigation">
+      <a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Work</a><a href="/#experience">Worked with</a><a href="/blog/">Writing</a><a href="/courses/">Learning</a>
+    </div>
+    <a class="button button-small" href="/#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<article class="chapter-page" id="page-content">
+  <div class="container chapter-container">
+    <a href="/courses/nestjs/" class="chapter-back">&larr; Course syllabus</a>
+
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="chapter-number">Chapter 16</span>
+      </div>
+      <h1 class="chapter-title">Observability, deployment, and upgrades</h1>
+      <p class="chapter-excerpt">See the running API, ship it, and move an older app onto the current major version.</p>
+    </header>
+
+    <div class="chapter-body">
+<p>Read <a href="https://docs.nestjs.com/observability/overview">Observability</a>, <a href="https://docs.nestjs.com/deployment">Deployment</a>, <a href="https://docs.nestjs.com/standalone-applications">Standalone applications</a>, and the <a href="https://docs.nestjs.com/migration-guide">migration guide</a>.</p>
+<h2>What to study</h2>
+<ul>
+<li>NestJS Observe is the official APM. The SDK is <code>@nestjs/observe</code>, attached from <code>NestFactory.create()</code>. It records requests, jobs, errors, traces, and logs in Nest&#39;s own terms: controllers, providers, queue consumers</li>
+<li>It sends nothing until the project is linked. OpenTelemetry is the vendor-neutral path when you already have a collector. <a href="https://docs.nestjs.com/observability/choosing-an-apm">Choosing an APM</a> compares Observe, OpenTelemetry, Sentry, Datadog, New Relic, and Elastic</li>
+<li>Production build: <code>nest build</code>, then run <code>node</code> on the compiled <code>dist</code>. Set <code>NODE_ENV=production</code>. Do not run the TypeScript compiler in the container as the way you start the server</li>
+<li>Shutdown hooks so the platform can drain connections. Keep-alive and the health check have to agree, or a deploy will cut requests that were still open</li>
+<li><a href="https://mau.nestjs.com">Mau</a> deploys to AWS with one command. Any other host is still &quot;a Node process plus your environment&quot;. Serverless is a separate FAQ, not the default shape</li>
+<li>A standalone application context boots the DI container without HTTP, for a script or a worker. <code>nest-commander</code> is the CLI variant</li>
+<li><a href="https://docs.nestjs.com/devtools/overview">Devtools</a> draws the module graph</li>
+<li>The current migration guide is <a href="https://docs.nestjs.com/migration-guide">Nest 11 to 12</a>. Read <a href="https://docs.nestjs.com/faq/versions">version compatibility</a> before you bump Node or RxJS</li>
+<li>Workspaces and libraries when one repo holds more than one app. Static files and a Next.js frontend are recipes, not the core path</li>
+</ul>
+<h2>Lab</h2>
+<p>Run the production build locally. Hit <code>/health</code>. Turn on shutdown hooks and watch the process close the database client when you stop it. If the app is still on Nest 11, walk the migration guide on a branch.</p>
+<h2>Before you move on</h2>
+<p>You can explain the build output, where logs and traces go, and which official page covers a feature this course did not go deep on.</p>
+<p>The full index is <a href="https://docs.nestjs.com">docs.nestjs.com</a>. <a href="https://docs.nestjs.com/faq/batteries-included">Batteries included</a> is the map of first-party packages. <a href="https://docs.nestjs.com/faq/common-errors">Common errors</a> is the page to open when a provider is unexpectedly <code>undefined</code>.</p>
+
+    </div>
+
+    <footer class="chapter-nav-footer">
+      <div class="chapter-nav-prev">
+        
+        <a href="/courses/nestjs/chapters/15-microservices-ai-and-mcp.html" class="chapter-nav-btn prev-btn">
+          <span class="chapter-nav-label">&larr; Previous</span>
+          <span class="chapter-nav-title">Microservices, AI, and MCP</span>
+        </a>
+      
+      </div>
+      <div class="chapter-nav-next">
+        
+      </div>
+    </footer>
+  </div>
+</article>
+
+<footer class="site-footer"><div class="container"><a class="wordmark" href="/"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a><span>© <span data-current-year>2026</span> Rakesh Rajput. Built with intention.</span><a href="/#contact">Let’s talk ↗</a></div></footer>
+
+</body>
+</html>

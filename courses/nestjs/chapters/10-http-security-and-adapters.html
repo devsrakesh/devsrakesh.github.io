@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZEG7EVY91Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZEG7EVY91Z');
+</script>
+
+<title>HTTP, security, and adapters — NestJS Learning Notes — Rakesh Rajput</title>
+<meta name="description" content="Headers, CORS, rate limits, versioning, files, streaming, and which HTTP server you run on." />
+<meta name="author" content="Rakesh Rajput" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<link rel="canonical" href="https://devsrakesh.github.io/courses/nestjs/chapters/10-http-security-and-adapters.html" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://devsrakesh.github.io/courses/nestjs/chapters/10-http-security-and-adapters.html" />
+<meta property="og:title" content="HTTP, security, and adapters — NestJS Learning Notes" />
+<meta property="og:description" content="Headers, CORS, rate limits, versioning, files, streaming, and which HTTP server you run on." />
+<meta property="og:image" content="https://devsrakesh.github.io/og-image.png" />
+<meta property="og:site_name" content="Rakesh Rajput — Portfolio" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="HTTP, security, and adapters — NestJS Learning Notes" />
+<meta name="twitter:description" content="Headers, CORS, rate limits, versioning, files, streaming, and which HTTP server you run on." />
+<meta name="twitter:image" content="https://devsrakesh.github.io/og-image.png" />
+
+<!-- Favicon -->
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/courses/style.css" />
+<link rel="stylesheet" href="/assets/site.css" />
+<link rel="stylesheet" href="/assets/editorial.css" />
+<script type="module" src="/assets/site.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#page-content">Skip to content</a>
+
+<header class="site-header">
+  <nav class="container navigation" aria-label="Main navigation">
+    <a class="wordmark" href="/" aria-label="Rakesh Rajput home"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a>
+    <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button>
+    <div class="navigation-links" id="site-navigation">
+      <a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Work</a><a href="/#experience">Worked with</a><a href="/blog/">Writing</a><a href="/courses/">Learning</a>
+    </div>
+    <a class="button button-small" href="/#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<article class="chapter-page" id="page-content">
+  <div class="container chapter-container">
+    <a href="/courses/nestjs/" class="chapter-back">&larr; Course syllabus</a>
+
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="chapter-number">Chapter 10</span>
+      </div>
+      <h1 class="chapter-title">HTTP, security, and adapters</h1>
+      <p class="chapter-excerpt">Headers, CORS, rate limits, versioning, files, streaming, and which HTTP server you run on.</p>
+    </header>
+
+    <div class="chapter-body">
+<p>Read <a href="https://docs.nestjs.com/security/helmet">Security headers</a>, <a href="https://docs.nestjs.com/security/cors">CORS</a>, <a href="https://docs.nestjs.com/security/csrf">CSRF</a>, <a href="https://docs.nestjs.com/security/rate-limiting">Rate limiting</a>, and <a href="https://docs.nestjs.com/http/performance">HTTP adapters</a>.</p>
+<h2>What to study</h2>
+<ul>
+<li>Helmet sets browser protections. CORS is <code>enableCors()</code> with an explicit origin list, not <code>*</code> plus credentials</li>
+<li>CSRF matters when the browser sends cookies automatically. Token clients that send <code>Authorization</code> are a different threat</li>
+<li><code>@nestjs/throttler</code> limits how often a client can call. Put a tighter limit on sign-in than on reads</li>
+<li><a href="https://docs.nestjs.com/security/encryption-and-hashing">Encryption and hashing</a>: passwords are hashed, data at rest that must be reversible is encrypted, and those are not the same operation</li>
+<li><a href="https://docs.nestjs.com/http/versioning">Versioning</a> by URI, header, or media type when you must ship a breaking change beside the old route</li>
+<li><a href="https://docs.nestjs.com/http/cookies">Cookies</a> and <a href="https://docs.nestjs.com/http/session">sessions</a>. <a href="https://docs.nestjs.com/http/file-upload">File upload</a> with a size limit. <a href="https://docs.nestjs.com/http/streaming-responses">Streaming responses</a> and <a href="https://docs.nestjs.com/http/server-sent-events">server-sent events</a> when the client should see output as it is produced</li>
+<li><a href="https://docs.nestjs.com/http/webhooks">Webhooks</a>: verify the signature on the raw body. Nest parses JSON before your handler unless you opt into the raw body</li>
+<li>Adapters: Express, Fastify, and the Node adapter. From 12.3 the docs recommend <code>@nestjs/platform-node</code> for new apps. Middleware written for Express mostly still works there. Pass the adapter in tests too</li>
+<li><a href="https://docs.nestjs.com/http/compression">Compression</a> and <a href="https://docs.nestjs.com/http/mvc">MVC</a> when you render HTML. Most APIs skip the view layer</li>
+</ul>
+<h2>Lab</h2>
+<p>Enable CORS for one origin. Add Helmet. Throttle <code>POST /auth/sign-in</code>. Version the todo routes as <code>v1</code>. If you upload a file, reject anything over a size you chose.</p>
+<h2>Before you move on</h2>
+<p>You can say which threats cookies invite, and which adapter the process is actually listening with.</p>
+<p>Also read: <a href="https://docs.nestjs.com/faq/raw-body">raw body</a>, <a href="https://docs.nestjs.com/faq/keep-alive-connections">keep-alive</a>, <a href="https://docs.nestjs.com/faq/hybrid-application">hybrid apps</a>.</p>
+
+    </div>
+
+    <footer class="chapter-nav-footer">
+      <div class="chapter-nav-prev">
+        
+        <a href="/courses/nestjs/chapters/9-authentication-and-authorization.html" class="chapter-nav-btn prev-btn">
+          <span class="chapter-nav-label">&larr; Previous</span>
+          <span class="chapter-nav-title">Authentication and authorization</span>
+        </a>
+      
+      </div>
+      <div class="chapter-nav-next">
+        
+        <a href="/courses/nestjs/chapters/11-openapi.html" class="chapter-nav-btn next-btn">
+          <span class="chapter-nav-label">Next &rarr;</span>
+          <span class="chapter-nav-title">OpenAPI</span>
+        </a>
+      
+      </div>
+    </footer>
+  </div>
+</article>
+
+<footer class="site-footer"><div class="container"><a class="wordmark" href="/"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a><span>© <span data-current-year>2026</span> Rakesh Rajput. Built with intention.</span><a href="/#contact">Let’s talk ↗</a></div></footer>
+
+</body>
+</html>

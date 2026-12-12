@@ -17,6 +17,23 @@
   <url><loc>https://devsrakesh.github.io/courses/devops/chapters/9-ecs-and-fargate.html</loc></url>
   <url><loc>https://devsrakesh.github.io/courses/devops/</loc></url>
   <url><loc>https://devsrakesh.github.io/courses/</loc></url>
+  <url><loc>https://devsrakesh.github.io/courses/nestjs/chapters/1-first-steps-and-the-cli.html</loc></url>
+  <url><loc>https://devsrakesh.github.io/courses/nestjs/chapters/10-http-security-and-adapters.html</loc></url>
+  <url><loc>https://devsrakesh.github.io/courses/nestjs/chapters/11-openapi.html</loc></url>
+  <url><loc>https://devsrakesh.github.io/courses/nestjs/chapters/12-events-queues-mail-and-storage.html</loc></url>
+  <url><loc>https://devsrakesh.github.io/courses/nestjs/chapters/13-reliability.html</loc></url>
+  <url><loc>https://devsrakesh.github.io/courses/nestjs/chapters/14-graphql-and-websockets.html</loc></url>
+  <url><loc>https://devsrakesh.github.io/courses/nestjs/chapters/15-microservices-ai-and-mcp.html</loc></url>
+  <url><loc>https://devsrakesh.github.io/courses/nestjs/chapters/16-observability-deployment-and-upgrades.html</loc></url>
+  <url><loc>https://devsrakesh.github.io/courses/nestjs/chapters/2-controllers.html</loc></url>
+  <url><loc>https://devsrakesh.github.io/courses/nestjs/chapters/3-providers-and-modules.html</loc></url>
+  <url><loc>https://devsrakesh.github.io/courses/nestjs/chapters/4-the-request-pipeline.html</loc></url>
+  <url><loc>https://devsrakesh.github.io/courses/nestjs/chapters/5-dependency-injection.html</loc></url>
+  <url><loc>https://devsrakesh.github.io/courses/nestjs/chapters/6-testing.html</loc></url>
+  <url><loc>https://devsrakesh.github.io/courses/nestjs/chapters/7-configuration-validation-and-logging.html</loc></url>
+  <url><loc>https://devsrakesh.github.io/courses/nestjs/chapters/8-databases-and-caching.html</loc></url>
+  <url><loc>https://devsrakesh.github.io/courses/nestjs/chapters/9-authentication-and-authorization.html</loc></url>
+  <url><loc>https://devsrakesh.github.io/courses/nestjs/</loc></url>
   <url><loc>https://devsrakesh.github.io/courses/nextjs/chapters/1-installation-and-structure.html</loc></url>
   <url><loc>https://devsrakesh.github.io/courses/nextjs/chapters/10-route-handlers-and-proxy.html</loc></url>
   <url><loc>https://devsrakesh.github.io/courses/nextjs/chapters/11-metadata-and-seo.html</loc></url>

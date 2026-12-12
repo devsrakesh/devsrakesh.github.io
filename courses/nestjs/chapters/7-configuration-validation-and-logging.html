@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZEG7EVY91Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZEG7EVY91Z');
+</script>
+
+<title>Configuration, validation, and logging — NestJS Learning Notes — Rakesh Rajput</title>
+<meta name="description" content="Environment variables, request validation, response shaping, and the built-in logger." />
+<meta name="author" content="Rakesh Rajput" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<link rel="canonical" href="https://devsrakesh.github.io/courses/nestjs/chapters/7-configuration-validation-and-logging.html" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://devsrakesh.github.io/courses/nestjs/chapters/7-configuration-validation-and-logging.html" />
+<meta property="og:title" content="Configuration, validation, and logging — NestJS Learning Notes" />
+<meta property="og:description" content="Environment variables, request validation, response shaping, and the built-in logger." />
+<meta property="og:image" content="https://devsrakesh.github.io/og-image.png" />
+<meta property="og:site_name" content="Rakesh Rajput — Portfolio" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Configuration, validation, and logging — NestJS Learning Notes" />
+<meta name="twitter:description" content="Environment variables, request validation, response shaping, and the built-in logger." />
+<meta name="twitter:image" content="https://devsrakesh.github.io/og-image.png" />
+
+<!-- Favicon -->
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/courses/style.css" />
+<link rel="stylesheet" href="/assets/site.css" />
+<link rel="stylesheet" href="/assets/editorial.css" />
+<script type="module" src="/assets/site.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#page-content">Skip to content</a>
+
+<header class="site-header">
+  <nav class="container navigation" aria-label="Main navigation">
+    <a class="wordmark" href="/" aria-label="Rakesh Rajput home"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a>
+    <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button>
+    <div class="navigation-links" id="site-navigation">
+      <a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Work</a><a href="/#experience">Worked with</a><a href="/blog/">Writing</a><a href="/courses/">Learning</a>
+    </div>
+    <a class="button button-small" href="/#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<article class="chapter-page" id="page-content">
+  <div class="container chapter-container">
+    <a href="/courses/nestjs/" class="chapter-back">&larr; Course syllabus</a>
+
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="chapter-number">Chapter 7</span>
+      </div>
+      <h1 class="chapter-title">Configuration, validation, and logging</h1>
+      <p class="chapter-excerpt">Environment variables, request validation, response shaping, and the built-in logger.</p>
+    </header>
+
+    <div class="chapter-body">
+<p>Read <a href="https://docs.nestjs.com/application/configuration">Configuration</a>, <a href="https://docs.nestjs.com/application/validation">Validation</a>, <a href="https://docs.nestjs.com/application/serialization">Serialization</a>, and <a href="https://docs.nestjs.com/application/logger">Logging</a>.</p>
+<h2>What to study</h2>
+<ul>
+<li><code>@nestjs/config</code> loads <code>.env</code> and exposes <code>ConfigService</code>. Validate the environment at startup so a missing <code>DATABASE_URL</code> fails the boot, not the first request</li>
+<li>Two validation pipes, and you can register both. <code>ValidationPipe</code> uses class-validator decorators on a DTO class. <code>StandardSchemaValidationPipe</code> uses Zod, Valibot, ArkType, or any Standard Schema, passed as <code>@Body({ schema })</code></li>
+<li>Turn on <code>whitelist</code> so extra fields are stripped. <code>transform: true</code> when you want the pipe to produce an instance, not a plain object</li>
+<li>Serialization runs before the response is sent. <code>@Exclude()</code> and <code>ClassSerializerInterceptor</code> keep a password hash off the JSON. Do not rely on &quot;I did not return that field&quot; if the object you return still has it</li>
+<li>The built-in <code>Logger</code>. Inject it or <code>new Logger(MyService.name)</code>. Replace it with a custom logger in <code>NestFactory.create</code> when production needs JSON logs</li>
+<li>Start with the env file loaded: <code>npm run start:dev -- --env-file .env</code></li>
+</ul>
+<h2>Lab</h2>
+<p>Read <code>PORT</code> from config. Validate the create-todo body with a Zod schema or a DTO class, and reject an empty title with 400. Add a <code>secret</code> field on the stored todo and prove the response does not include it.</p>
+<h2>Before you move on</h2>
+<p>A bad body never reaches the service, and a secret on the entity never reaches the client.</p>
+<p>Official page: <a href="https://docs.nestjs.com/application/i18n">internationalization</a>, when validation messages must follow the request language.</p>
+
+    </div>
+
+    <footer class="chapter-nav-footer">
+      <div class="chapter-nav-prev">
+        
+        <a href="/courses/nestjs/chapters/6-testing.html" class="chapter-nav-btn prev-btn">
+          <span class="chapter-nav-label">&larr; Previous</span>
+          <span class="chapter-nav-title">Testing</span>
+        </a>
+      
+      </div>
+      <div class="chapter-nav-next">
+        
+        <a href="/courses/nestjs/chapters/8-databases-and-caching.html" class="chapter-nav-btn next-btn">
+          <span class="chapter-nav-label">Next &rarr;</span>
+          <span class="chapter-nav-title">Databases and caching</span>
+        </a>
+      
+      </div>
+    </footer>
+  </div>
+</article>
+
+<footer class="site-footer"><div class="container"><a class="wordmark" href="/"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a><span>© <span data-current-year>2026</span> Rakesh Rajput. Built with intention.</span><a href="/#contact">Let’s talk ↗</a></div></footer>
+
+</body>
+</html>

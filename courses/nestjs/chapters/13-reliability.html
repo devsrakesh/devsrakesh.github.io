@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZEG7EVY91Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZEG7EVY91Z');
+</script>
+
+<title>Reliability — NestJS Learning Notes — Rakesh Rajput</title>
+<meta name="description" content="Retries, idempotency, an outbox, locks, workflows, and a health check." />
+<meta name="author" content="Rakesh Rajput" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<link rel="canonical" href="https://devsrakesh.github.io/courses/nestjs/chapters/13-reliability.html" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://devsrakesh.github.io/courses/nestjs/chapters/13-reliability.html" />
+<meta property="og:title" content="Reliability — NestJS Learning Notes" />
+<meta property="og:description" content="Retries, idempotency, an outbox, locks, workflows, and a health check." />
+<meta property="og:image" content="https://devsrakesh.github.io/og-image.png" />
+<meta property="og:site_name" content="Rakesh Rajput — Portfolio" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Reliability — NestJS Learning Notes" />
+<meta name="twitter:description" content="Retries, idempotency, an outbox, locks, workflows, and a health check." />
+<meta name="twitter:image" content="https://devsrakesh.github.io/og-image.png" />
+
+<!-- Favicon -->
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/courses/style.css" />
+<link rel="stylesheet" href="/assets/site.css" />
+<link rel="stylesheet" href="/assets/editorial.css" />
+<script type="module" src="/assets/site.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#page-content">Skip to content</a>
+
+<header class="site-header">
+  <nav class="container navigation" aria-label="Main navigation">
+    <a class="wordmark" href="/" aria-label="Rakesh Rajput home"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a>
+    <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button>
+    <div class="navigation-links" id="site-navigation">
+      <a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Work</a><a href="/#experience">Worked with</a><a href="/blog/">Writing</a><a href="/courses/">Learning</a>
+    </div>
+    <a class="button button-small" href="/#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<article class="chapter-page" id="page-content">
+  <div class="container chapter-container">
+    <a href="/courses/nestjs/" class="chapter-back">&larr; Course syllabus</a>
+
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="chapter-number">Chapter 13</span>
+      </div>
+      <h1 class="chapter-title">Reliability</h1>
+      <p class="chapter-excerpt">Retries, idempotency, an outbox, locks, workflows, and a health check.</p>
+    </header>
+
+    <div class="chapter-body">
+<p>Read <a href="https://docs.nestjs.com/reliability/resilience">Resilience</a>, <a href="https://docs.nestjs.com/reliability/idempotency">Idempotency keys</a>, <a href="https://docs.nestjs.com/reliability/outbox">Transactional outbox</a>, <a href="https://docs.nestjs.com/reliability/locks">Distributed locks</a>, <a href="https://docs.nestjs.com/reliability/workflows">Durable workflows</a>, and <a href="https://docs.nestjs.com/reliability/terminus">Health checks</a>.</p>
+<h2>What to study</h2>
+<ul>
+<li><code>@nestjs/resilience</code> adds retries, timeouts, circuit breakers, bulkheads, and fallbacks as decorators on handlers</li>
+<li><code>@nestjs/idempotency</code> stores the result of a key. A retry of the same <code>Idempotency-Key</code> returns that result instead of creating a second todo or charging twice</li>
+<li><code>@nestjs/outbox</code> writes the event in the same database transaction as the data, then relays it. That is how you avoid &quot;the row committed and the message never left&quot;</li>
+<li><code>@nestjs/locks</code> makes a cron, or any critical section, run on one instance. The lease lives in a shared store</li>
+<li><code>@nestjs/workflows</code> is for a process that takes longer than a request and must survive a restart, such as an order moving through payment and shipping. The steps are stored</li>
+<li><code>@nestjs/terminus</code> exposes liveness and readiness. Readiness should fail when the database is unreachable. A load balancer uses that route</li>
+</ul>
+<h2>Lab</h2>
+<p>Add <code>/health</code> that checks the database. Put a timeout and one retry on an outbound HTTP call. If you have a create route that must be safe to retry, require an idempotency key and call it twice.</p>
+<h2>Before you move on</h2>
+<p>You can say what a second delivery of the same request will do, and which URL a platform should probe before it sends traffic.</p>
+<p>Official tutorials: <a href="https://docs.nestjs.com/tutorials/payments-webhooks">payments and webhooks</a>, <a href="https://docs.nestjs.com/tutorials/booking-system">booking</a>.</p>
+
+    </div>
+
+    <footer class="chapter-nav-footer">
+      <div class="chapter-nav-prev">
+        
+        <a href="/courses/nestjs/chapters/12-events-queues-mail-and-storage.html" class="chapter-nav-btn prev-btn">
+          <span class="chapter-nav-label">&larr; Previous</span>
+          <span class="chapter-nav-title">Events, queues, mail, and storage</span>
+        </a>
+      
+      </div>
+      <div class="chapter-nav-next">
+        
+        <a href="/courses/nestjs/chapters/14-graphql-and-websockets.html" class="chapter-nav-btn next-btn">
+          <span class="chapter-nav-label">Next &rarr;</span>
+          <span class="chapter-nav-title">GraphQL and WebSockets</span>
+        </a>
+      
+      </div>
+    </footer>
+  </div>
+</article>
+
+<footer class="site-footer"><div class="container"><a class="wordmark" href="/"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a><span>© <span data-current-year>2026</span> Rakesh Rajput. Built with intention.</span><a href="/#contact">Let’s talk ↗</a></div></footer>
+
+</body>
+</html>

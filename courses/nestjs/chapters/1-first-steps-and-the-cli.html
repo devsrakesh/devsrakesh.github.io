@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZEG7EVY91Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZEG7EVY91Z');
+</script>
+
+<title>First steps and the CLI — NestJS Learning Notes — Rakesh Rajput</title>
+<meta name="description" content="Create a Nest app, learn the generated files, and choose the HTTP adapter." />
+<meta name="author" content="Rakesh Rajput" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<link rel="canonical" href="https://devsrakesh.github.io/courses/nestjs/chapters/1-first-steps-and-the-cli.html" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://devsrakesh.github.io/courses/nestjs/chapters/1-first-steps-and-the-cli.html" />
+<meta property="og:title" content="First steps and the CLI — NestJS Learning Notes" />
+<meta property="og:description" content="Create a Nest app, learn the generated files, and choose the HTTP adapter." />
+<meta property="og:image" content="https://devsrakesh.github.io/og-image.png" />
+<meta property="og:site_name" content="Rakesh Rajput — Portfolio" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="First steps and the CLI — NestJS Learning Notes" />
+<meta name="twitter:description" content="Create a Nest app, learn the generated files, and choose the HTTP adapter." />
+<meta name="twitter:image" content="https://devsrakesh.github.io/og-image.png" />
+
+<!-- Favicon -->
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/courses/style.css" />
+<link rel="stylesheet" href="/assets/site.css" />
+<link rel="stylesheet" href="/assets/editorial.css" />
+<script type="module" src="/assets/site.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#page-content">Skip to content</a>
+
+<header class="site-header">
+  <nav class="container navigation" aria-label="Main navigation">
+    <a class="wordmark" href="/" aria-label="Rakesh Rajput home"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a>
+    <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button>
+    <div class="navigation-links" id="site-navigation">
+      <a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Work</a><a href="/#experience">Worked with</a><a href="/blog/">Writing</a><a href="/courses/">Learning</a>
+    </div>
+    <a class="button button-small" href="/#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<article class="chapter-page" id="page-content">
+  <div class="container chapter-container">
+    <a href="/courses/nestjs/" class="chapter-back">&larr; Course syllabus</a>
+
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="chapter-number">Chapter 1</span>
+      </div>
+      <h1 class="chapter-title">First steps and the CLI</h1>
+      <p class="chapter-excerpt">Create a Nest app, learn the generated files, and choose the HTTP adapter.</p>
+    </header>
+
+    <div class="chapter-body">
+<p>Read <a href="https://docs.nestjs.com/first-steps">First steps</a> and the <a href="https://docs.nestjs.com/cli/overview">CLI overview</a>.</p>
+<h2>What to study</h2>
+<ul>
+<li>Nest is a TypeScript framework for Node.js HTTP APIs, GraphQL, WebSockets, and microservices. The same modules can run in more than one of those</li>
+<li><code>nest new</code>: ESM is the default and uses Vitest. CommonJS uses Jest. Pass <code>--type esm</code> or <code>--type cjs</code> to skip the prompt</li>
+<li>Generated files: <code>main.ts</code> bootstraps with <code>NestFactory</code>, <code>app.module.ts</code> is the root module, plus a controller, a service, and a test</li>
+<li>Strict TypeScript is on. ESM imports use a <code>.js</code> suffix in the file path even though the source is <code>.ts</code></li>
+<li>Three HTTP adapters: Express (the default), Fastify, and <code>@nestjs/platform-node</code> on <code>node:http</code>. From 12.3 the docs recommend the Node adapter for new apps. It becomes the default in 13</li>
+<li><code>npm run start</code> and <code>npm run start:dev</code>. SWC speeds the dev build: <code>npm run start -- -b swc</code></li>
+<li>oxlint and Prettier ship with the project</li>
+<li><code>nest new</code> can add NestJS Observe and the official agent skills. Observe sends nothing until you run <code>npx @nestjs/observe link</code>. <code>--minimal</code> scaffolds one file</li>
+<li>Do not boot the app with <code>tsx</code>. It does not emit decorator metadata, so injection by type arrives as <code>undefined</code></li>
+</ul>
+<h2>Lab</h2>
+<p>Create an app with the CLI. Open <code>/</code> and read <code>Hello World!</code>. Draw <code>main.ts</code>, the module, the controller, and the service, and say which file listens on the port. Start it again with <code>start:dev</code> and change the string.</p>
+<h2>Before you move on</h2>
+<p>You can create a project, name the four generated files, and say which HTTP adapter it is running.</p>
+<p>Official pages: <a href="https://docs.nestjs.com/cli/usages">CLI usage</a>, <a href="https://docs.nestjs.com/cli/scripts">scripts</a>, <a href="https://docs.nestjs.com/recipes/swc">SWC</a>.</p>
+
+    </div>
+
+    <footer class="chapter-nav-footer">
+      <div class="chapter-nav-prev">
+        
+      </div>
+      <div class="chapter-nav-next">
+        
+        <a href="/courses/nestjs/chapters/2-controllers.html" class="chapter-nav-btn next-btn">
+          <span class="chapter-nav-label">Next &rarr;</span>
+          <span class="chapter-nav-title">Controllers</span>
+        </a>
+      
+      </div>
+    </footer>
+  </div>
+</article>
+
+<footer class="site-footer"><div class="container"><a class="wordmark" href="/"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a><span>© <span data-current-year>2026</span> Rakesh Rajput. Built with intention.</span><a href="/#contact">Let’s talk ↗</a></div></footer>
+
+</body>
+</html>

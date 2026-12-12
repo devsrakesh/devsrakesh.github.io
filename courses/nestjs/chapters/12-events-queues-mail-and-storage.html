@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZEG7EVY91Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZEG7EVY91Z');
+</script>
+
+<title>Events, queues, mail, and storage — NestJS Learning Notes — Rakesh Rajput</title>
+<meta name="description" content="Work that should not run inside the request that triggered it." />
+<meta name="author" content="Rakesh Rajput" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<link rel="canonical" href="https://devsrakesh.github.io/courses/nestjs/chapters/12-events-queues-mail-and-storage.html" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://devsrakesh.github.io/courses/nestjs/chapters/12-events-queues-mail-and-storage.html" />
+<meta property="og:title" content="Events, queues, mail, and storage — NestJS Learning Notes" />
+<meta property="og:description" content="Work that should not run inside the request that triggered it." />
+<meta property="og:image" content="https://devsrakesh.github.io/og-image.png" />
+<meta property="og:site_name" content="Rakesh Rajput — Portfolio" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Events, queues, mail, and storage — NestJS Learning Notes" />
+<meta name="twitter:description" content="Work that should not run inside the request that triggered it." />
+<meta name="twitter:image" content="https://devsrakesh.github.io/og-image.png" />
+
+<!-- Favicon -->
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/courses/style.css" />
+<link rel="stylesheet" href="/assets/site.css" />
+<link rel="stylesheet" href="/assets/editorial.css" />
+<script type="module" src="/assets/site.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#page-content">Skip to content</a>
+
+<header class="site-header">
+  <nav class="container navigation" aria-label="Main navigation">
+    <a class="wordmark" href="/" aria-label="Rakesh Rajput home"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a>
+    <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button>
+    <div class="navigation-links" id="site-navigation">
+      <a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Work</a><a href="/#experience">Worked with</a><a href="/blog/">Writing</a><a href="/courses/">Learning</a>
+    </div>
+    <a class="button button-small" href="/#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<article class="chapter-page" id="page-content">
+  <div class="container chapter-container">
+    <a href="/courses/nestjs/" class="chapter-back">&larr; Course syllabus</a>
+
+    <header class="chapter-header">
+      <div class="chapter-meta-row">
+        <span class="chapter-number">Chapter 12</span>
+      </div>
+      <h1 class="chapter-title">Events, queues, mail, and storage</h1>
+      <p class="chapter-excerpt">Work that should not run inside the request that triggered it.</p>
+    </header>
+
+    <div class="chapter-body">
+<p>Read <a href="https://docs.nestjs.com/application/events">Events</a>, <a href="https://docs.nestjs.com/application/queues">Queues</a>, <a href="https://docs.nestjs.com/application/task-scheduling">Task scheduling</a>, <a href="https://docs.nestjs.com/application/mail">Mail</a>, and <a href="https://docs.nestjs.com/application/file-storage">File storage</a>.</p>
+<h2>What to study</h2>
+<ul>
+<li><code>@nestjs/event-emitter</code> is in-process. A listener runs in the same process after you emit. It does not survive a crash and it does not reach another instance</li>
+<li><code>@nestjs/bullmq</code> is the queue package. The job is stored in Redis, a worker runs it, and a failure can retry. Use this when the work must outlive the request: email, image processing, a webhook you send to someone else</li>
+<li><code>@nestjs/schedule</code> runs a cron, an interval, or a timeout. One instance must own a job that must not run twice. That is what distributed locks are for, in the next chapter</li>
+<li><code>@nestjs/mail</code> sends rendered mail over SMTP or an API, and tests can read what would have been sent</li>
+<li><code>@nestjs/storage</code> writes to a local disk or S3-compatible storage and can mint a signed URL</li>
+<li><code>@nestjs/http-client</code> calls another service with <code>fetch</code>, timeouts, and retries. <code>@nestjs/axios</code> is the older client. Timeouts belong on that call</li>
+<li>The tutorial that ties mail and queues together: <a href="https://docs.nestjs.com/tutorials/background-jobs">Emails and background jobs</a></li>
+</ul>
+<h2>Lab</h2>
+<p>On create, emit <code>todo.created</code>. A listener logs it. Move &quot;send a mail&quot; or a slow follow-up into a BullMQ job with one retry. Add a cron that logs once a minute, and confirm you know it would fire on every instance if you ran two.</p>
+<h2>Before you move on</h2>
+<p>You can choose among an event, a queue, and a cron for a piece of work, and say what happens if the process dies halfway.</p>
+<p>Also read: <a href="https://docs.nestjs.com/application/http-client">HTTP client</a>, <a href="https://docs.nestjs.com/tutorials/file-uploads">file uploads tutorial</a>.</p>
+
+    </div>
+
+    <footer class="chapter-nav-footer">
+      <div class="chapter-nav-prev">
+        
+        <a href="/courses/nestjs/chapters/11-openapi.html" class="chapter-nav-btn prev-btn">
+          <span class="chapter-nav-label">&larr; Previous</span>
+          <span class="chapter-nav-title">OpenAPI</span>
+        </a>
+      
+      </div>
+      <div class="chapter-nav-next">
+        
+        <a href="/courses/nestjs/chapters/13-reliability.html" class="chapter-nav-btn next-btn">
+          <span class="chapter-nav-label">Next &rarr;</span>
+          <span class="chapter-nav-title">Reliability</span>
+        </a>
+      
+      </div>
+    </footer>
+  </div>
+</article>
+
+<footer class="site-footer"><div class="container"><a class="wordmark" href="/"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a><span>© <span data-current-year>2026</span> Rakesh Rajput. Built with intention.</span><a href="/#contact">Let’s talk ↗</a></div></footer>
+
+</body>
+</html>

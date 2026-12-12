@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZEG7EVY91Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZEG7EVY91Z');
+</script>
+
+<title>NestJS Learning Notes — Courses — Rakesh Rajput</title>
+<meta name="description" content="The current NestJS path, from the CLI and modules through data, auth, and production." />
+<meta name="author" content="Rakesh Rajput" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<link rel="canonical" href="https://devsrakesh.github.io/courses/nestjs/" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://devsrakesh.github.io/courses/nestjs/" />
+<meta property="og:title" content="NestJS Learning Notes" />
+<meta property="og:description" content="The current NestJS path, from the CLI and modules through data, auth, and production." />
+<meta property="og:image" content="https://devsrakesh.github.io/og-image.png" />
+<meta property="og:site_name" content="Rakesh Rajput — Portfolio" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="NestJS Learning Notes" />
+<meta name="twitter:description" content="The current NestJS path, from the CLI and modules through data, auth, and production." />
+<meta name="twitter:image" content="https://devsrakesh.github.io/og-image.png" />
+
+<!-- Favicon -->
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/courses/style.css" />
+<link rel="stylesheet" href="/assets/site.css" />
+<link rel="stylesheet" href="/assets/editorial.css" />
+<script type="module" src="/assets/site.mjs"></script>
+</head>
+<body>
+<a class="skip-link" href="#page-content">Skip to content</a>
+
+<header class="site-header">
+  <nav class="container navigation" aria-label="Main navigation">
+    <a class="wordmark" href="/" aria-label="Rakesh Rajput home"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a>
+    <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button>
+    <div class="navigation-links" id="site-navigation">
+      <a href="/#about">About</a><a href="/#services">Services</a><a href="/#projects">Work</a><a href="/#experience">Worked with</a><a href="/blog/">Writing</a><a href="/courses/">Learning</a>
+    </div>
+    <a class="button button-small" href="/#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<main id="page-content" class="course-index-section">
+  <div class="container course-index-container">
+    <a href="/courses/" class="course-back">&larr; All courses</a>
+
+    <header class="course-header">
+      <div class="course-meta-row">
+        <span class="course-badge">Foundational to production</span>
+        <span class="course-badge">Self-paced</span>
+        <span class="tag">NestJS</span><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">API</span>
+      </div>
+      <h1 class="course-title">NestJS Learning Notes</h1>
+      <p class="course-subtitle">The current NestJS path, from the CLI and modules through data, auth, and production.</p>
+      <p class="course-desc">Study Nest in the same order as the official docs. Each chapter names the pages to read, the ideas to practise, and a lab. The source of truth is docs.nestjs.com.</p>
+    </header>
+
+    <div class="chapter-body"><h2>How to use these notes</h2>
+<p>These notes follow the official <a href="https://docs.nestjs.com">NestJS documentation</a>. Read the linked page, then do the lab in one API you keep for the whole course.</p>
+<p>Use the latest Node.js LTS. Nest itself needs Node.js 20.19 or later. The CLI generators need a newer line: 22.22.3 or later, 24.15 or later, or 26. New projects default to ESM and Vitest. CommonJS projects use Jest.</p>
+<p>The current docs are for NestJS 12. Sign-in is <code>@nestjs/authentication</code>. Passport is still documented, as a recipe. Validation is either <code>class-validator</code> or a Standard Schema such as Zod. Express is still the default HTTP adapter. From 12.3 the docs recommend the Node adapter for new apps, and it becomes the default in 13.</p>
+</div>
+    <div class="syllabus-section">
+      <h2 class="syllabus-heading">Course Curriculum</h2>
+      <div class="chapters-list">
+        
+      <div class="chapter-item">
+        <div class="chapter-item-number">01</div>
+        <div>
+          <h3 class="chapter-item-title">
+            <a href="/courses/nestjs/chapters/1-first-steps-and-the-cli.html">First steps and the CLI</a>
+          </h3>
+          <p class="chapter-item-excerpt">Create a Nest app, learn the generated files, and choose the HTTP adapter.</p>
+          <a href="/courses/nestjs/chapters/1-first-steps-and-the-cli.html" class="chapter-item-btn">Start Reading &rarr;</a>
+        </div>
+      </div>
+    
+
+      <div class="chapter-item">
+        <div class="chapter-item-number">02</div>
+        <div>
+          <h3 class="chapter-item-title">
+            <a href="/courses/nestjs/chapters/2-controllers.html">Controllers</a>
+          </h3>
+          <p class="chapter-item-excerpt">Routes, request data, status codes, and the order a request walks through Nest.</p>
+          <a href="/courses/nestjs/chapters/2-controllers.html" class="chapter-item-btn">Start Reading &rarr;</a>
+        </div>
+      </div>
+    
+
+      <div class="chapter-item">
+        <div class="chapter-item-number">03</div>
+        <div>
+          <h3 class="chapter-item-title">
+            <a href="/courses/nestjs/chapters/3-providers-and-modules.html">Providers and modules</a>
+          </h3>
+          <p class="chapter-item-excerpt">Services, constructor injection, and how a module shares its providers.</p>
+          <a href="/courses/nestjs/chapters/3-providers-and-modules.html" class="chapter-item-btn">Start Reading &rarr;</a>
+        </div>
+      </div>
+    
+
+      <div class="chapter-item">
+        <div class="chapter-item-number">04</div>
+        <div>
+          <h3 class="chapter-item-title">
+            <a href="/courses/nestjs/chapters/4-the-request-pipeline.html">The request pipeline</a>
+          </h3>
+          <p class="chapter-item-excerpt">Middleware, pipes, guards, interceptors, filters, and your own parameter decorators.</p>
+          <a href="/courses/nestjs/chapters/4-the-request-pipeline.html" class="chapter-item-btn">Start Reading &rarr;</a>
+        </div>
+      </div>
+    
+
+      <div class="chapter-item">
+        <div class="chapter-item-number">05</div>
+        <div>
+          <h3 class="chapter-item-title">
+            <a href="/courses/nestjs/chapters/5-dependency-injection.html">Dependency injection</a>
+          </h3>
+          <p class="chapter-item-excerpt">Custom providers, dynamic modules, scopes, and hooks that run as the app starts and stops.</p>
+          <a href="/courses/nestjs/chapters/5-dependency-injection.html" class="chapter-item-btn">Start Reading &rarr;</a>
+        </div>
+      </div>
+    
+
+      <div class="chapter-item">
+        <div class="chapter-item-number">06</div>
+        <div>
+          <h3 class="chapter-item-title">
+            <a href="/courses/nestjs/chapters/6-testing.html">Testing</a>
+          </h3>
+          <p class="chapter-item-excerpt">A unit test that swaps a provider, and an end-to-end test that boots the app.</p>
+          <a href="/courses/nestjs/chapters/6-testing.html" class="chapter-item-btn">Start Reading &rarr;</a>
+        </div>
+      </div>
+    
+
+      <div class="chapter-item">
+        <div class="chapter-item-number">07</div>
+        <div>
+          <h3 class="chapter-item-title">
+            <a href="/courses/nestjs/chapters/7-configuration-validation-and-logging.html">Configuration, validation, and logging</a>
+          </h3>
+          <p class="chapter-item-excerpt">Environment variables, request validation, response shaping, and the built-in logger.</p>
+          <a href="/courses/nestjs/chapters/7-configuration-validation-and-logging.html" class="chapter-item-btn">Start Reading &rarr;</a>
+        </div>
+      </div>
+    
+
+      <div class="chapter-item">
+        <div class="chapter-item-number">08</div>
+        <div>
+          <h3 class="chapter-item-title">
+            <a href="/courses/nestjs/chapters/8-databases-and-caching.html">Databases and caching</a>
+          </h3>
+          <p class="chapter-item-excerpt">Pick one database integration, persist the todos, and cache a read.</p>
+          <a href="/courses/nestjs/chapters/8-databases-and-caching.html" class="chapter-item-btn">Start Reading &rarr;</a>
+        </div>
+      </div>
+    
+
+      <div class="chapter-item">
+        <div class="chapter-item-number">09</div>
+        <div>
+          <h3 class="chapter-item-title">
+            <a href="/courses/nestjs/chapters/9-authentication-and-authorization.html">Authentication and authorization</a>
+          </h3>
+          <p class="chapter-item-excerpt">Who the caller is, and which actions that caller is allowed to take.</p>
+          <a href="/courses/nestjs/chapters/9-authentication-and-authorization.html" class="chapter-item-btn">Start Reading &rarr;</a>
+        </div>
+      </div>
+    
+
+      <div class="chapter-item">
+        <div class="chapter-item-number">10</div>
+        <div>
+          <h3 class="chapter-item-title">
+            <a href="/courses/nestjs/chapters/10-http-security-and-adapters.html">HTTP, security, and adapters</a>
+          </h3>
+          <p class="chapter-item-excerpt">Headers, CORS, rate limits, versioning, files, streaming, and which HTTP server you run on.</p>
+          <a href="/courses/nestjs/chapters/10-http-security-and-adapters.html" class="chapter-item-btn">Start Reading &rarr;</a>
+        </div>
+      </div>
+    
+
+      <div class="chapter-item">
+        <div class="chapter-item-number">11</div>
+        <div>
+          <h3 class="chapter-item-title">
+            <a href="/courses/nestjs/chapters/11-openapi.html">OpenAPI</a>
+          </h3>
+          <p class="chapter-item-excerpt">A generated description of the API, and a UI you can try the routes in.</p>
+          <a href="/courses/nestjs/chapters/11-openapi.html" class="chapter-item-btn">Start Reading &rarr;</a>
+        </div>
+      </div>
+    
+
+      <div class="chapter-item">
+        <div class="chapter-item-number">12</div>
+        <div>
+          <h3 class="chapter-item-title">
+            <a href="/courses/nestjs/chapters/12-events-queues-mail-and-storage.html">Events, queues, mail, and storage</a>
+          </h3>
+          <p class="chapter-item-excerpt">Work that should not run inside the request that triggered it.</p>
+          <a href="/courses/nestjs/chapters/12-events-queues-mail-and-storage.html" class="chapter-item-btn">Start Reading &rarr;</a>
+        </div>
+      </div>
+    
+
+      <div class="chapter-item">
+        <div class="chapter-item-number">13</div>
+        <div>
+          <h3 class="chapter-item-title">
+            <a href="/courses/nestjs/chapters/13-reliability.html">Reliability</a>
+          </h3>
+          <p class="chapter-item-excerpt">Retries, idempotency, an outbox, locks, workflows, and a health check.</p>
+          <a href="/courses/nestjs/chapters/13-reliability.html" class="chapter-item-btn">Start Reading &rarr;</a>
+        </div>
+      </div>
+    
+
+      <div class="chapter-item">
+        <div class="chapter-item-number">14</div>
+        <div>
+          <h3 class="chapter-item-title">
+            <a href="/courses/nestjs/chapters/14-graphql-and-websockets.html">GraphQL and WebSockets</a>
+          </h3>
+          <p class="chapter-item-excerpt">A second way to expose the same providers: queries and mutations, or a gateway.</p>
+          <a href="/courses/nestjs/chapters/14-graphql-and-websockets.html" class="chapter-item-btn">Start Reading &rarr;</a>
+        </div>
+      </div>
+    
+
+      <div class="chapter-item">
+        <div class="chapter-item-number">15</div>
+        <div>
+          <h3 class="chapter-item-title">
+            <a href="/courses/nestjs/chapters/15-microservices-ai-and-mcp.html">Microservices, AI, and MCP</a>
+          </h3>
+          <p class="chapter-item-excerpt">Messages between services, model calls with tools, and an MCP server made of providers.</p>
+          <a href="/courses/nestjs/chapters/15-microservices-ai-and-mcp.html" class="chapter-item-btn">Start Reading &rarr;</a>
+        </div>
+      </div>
+    
+
+      <div class="chapter-item">
+        <div class="chapter-item-number">16</div>
+        <div>
+          <h3 class="chapter-item-title">
+            <a href="/courses/nestjs/chapters/16-observability-deployment-and-upgrades.html">Observability, deployment, and upgrades</a>
+          </h3>
+          <p class="chapter-item-excerpt">See the running API, ship it, and move an older app onto the current major version.</p>
+          <a href="/courses/nestjs/chapters/16-observability-deployment-and-upgrades.html" class="chapter-item-btn">Start Reading &rarr;</a>
+        </div>
+      </div>
+    
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="container"><a class="wordmark" href="/"><img class="brand-logo" src="/assets/logo.svg" alt="Rakesh Rajput" width="184" height="56" /></a><span>© <span data-current-year>2026</span> Rakesh Rajput. Built with intention.</span><a href="/#contact">Let’s talk ↗</a></div></footer>
+
+</body>
+</html>
